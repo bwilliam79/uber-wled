@@ -1,4 +1,5 @@
 import { Children, cloneElement, isValidElement, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { menuPlacement, visibleScrollBounds } from './menuPlacement';
 
 /**
  * Accessible overflow menu. Children stay mounted while closed so file inputs
@@ -26,18 +27,12 @@ export function MoreMenu({
     const menu = rootRef.current?.querySelector<HTMLElement>('[role="menu"]');
     if (!button || !menu) return;
     const rect = button.getBoundingClientRect();
-    const height = menu.offsetHeight;
-    const width = menu.offsetWidth;
-    const nextRow = button.closest('.schedule-row')?.nextElementSibling;
-    const nextTop = nextRow?.getBoundingClientRect().top;
-    const limitBelow = nextTop !== undefined ? Math.min(nextTop, window.innerHeight) : window.innerHeight;
-    const spaceBelow = limitBelow - rect.bottom;
-    const spaceAbove = rect.top;
-    const needsFlip = spaceBelow < height + 8;
-    const up = needsFlip && spaceAbove >= height + 8;
-    const spaceLeft = rect.left;
-    const left = needsFlip && !up && spaceLeft >= width + 8;
-    setFlip({ up, left });
+    const bounds = visibleScrollBounds(button);
+    setFlip(menuPlacement(
+      { top: rect.top, bottom: rect.bottom, left: rect.left },
+      { height: menu.offsetHeight, width: menu.offsetWidth },
+      bounds
+    ));
   }, [open]);
 
   useEffect(() => {
