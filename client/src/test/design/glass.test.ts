@@ -46,6 +46,21 @@ describe('liquid glass rules stay off the light theme', () => {
     }
   });
 
+  it('gives every outer glass panel a stacking context without setting position', () => {
+    const withoutComments = glass.replace(/\/\*[\s\S]*?\*\//g, '');
+    const blocks = withoutComments.split('}');
+    const outer = blocks.find((block) =>
+      /backdrop-filter\s*:/.test(block)
+      && !/backdrop-filter\s*:\s*none/.test(block)
+      && block.includes('.sidebar')
+      && block.includes('.bottom-nav')
+      && block.includes('.ui-more-menu')
+    );
+    expect(outer).toBeTruthy();
+    expect(outer).toContain('isolation: isolate');
+    expect(outer).not.toMatch(/position\s*:/);
+  });
+
   it('does not set position relative on the phone dock or the More menu', () => {
     const withoutComments = glass.replace(/\/\*[\s\S]*?\*\//g, '');
     const blocks = withoutComments.split('}');

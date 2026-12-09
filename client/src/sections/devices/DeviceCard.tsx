@@ -185,7 +185,7 @@ export function DeviceCard({ controller, live, onControl, onOpen }: DeviceCardPr
         </button>
         {detailsOpen && (
           <div className="device-card-details-body">
-            {info?.ver && <p className="device-card-meta ui-mono">{info.ver}</p>}
+            <p className="device-card-meta ui-mono">{info?.ver ?? 'Firmware unknown'}</p>
           </div>
         )}
       </div>

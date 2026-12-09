@@ -345,6 +345,27 @@ a.sidebar-version-update:hover {
   height: 15px;
 }
 
+@media (max-width: 899px) {
+  .master-bar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .master-bar-titles {
+    flex: 1 1 100%;
+  }
+
+  .master-bar-spacer {
+    display: none;
+  }
+
+  .master-bar-sub {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
 @media (max-width: 720px) {
   .master-bar-brightness {
     display: none;

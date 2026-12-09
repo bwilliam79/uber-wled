@@ -89,6 +89,18 @@ describe('MasterBar All off', () => {
     expect(await screen.findByText('Turned everything off')).toBeTruthy();
   });
 
+  it('says nothing was turned off when every controller is already offline', async () => {
+    const entries = new Map<string, LiveStatusEntry>([
+      ['c1', { reachable: false }],
+      ['c2', { reachable: false }]
+    ]);
+    renderBar(controllers, entries);
+    fireEvent.click(screen.getByRole('button', { name: 'Turn all devices off' }));
+    expect(applyControl).not.toHaveBeenCalled();
+    expect(await screen.findByText('All devices are offline, nothing to turn off')).toBeTruthy();
+    expect(screen.queryByText('Turned everything off')).toBeNull();
+  });
+
   it('toasts when the request throws', async () => {
     vi.mocked(applyControl).mockRejectedValue(new Error('network down'));
     renderBar();

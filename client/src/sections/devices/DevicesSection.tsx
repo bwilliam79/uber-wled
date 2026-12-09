@@ -116,7 +116,7 @@ export function DevicesSection() {
             <a href="#/settings">Add a controller</a>.
           </p>
         ) : (
-          <div className="devices-grid">
+          <div className="devices-grid devices-grid-fill">
             {list.map((c) => (
               <DeviceCard
                 key={c.id}

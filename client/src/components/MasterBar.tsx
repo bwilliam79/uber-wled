@@ -50,7 +50,7 @@ export function MasterBar({
       })
       .map((c) => ({ kind: 'controller' as const, controllerId: c.id }));
     if (targets.length === 0) {
-      toast.show({ title: 'Turned everything off', variant: 'success' });
+      toast.show({ title: 'All devices are offline, nothing to turn off', variant: 'info' });
       busyRef.current = false;
       setBusy(false);
       return;

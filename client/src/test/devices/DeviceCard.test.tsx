@@ -38,6 +38,14 @@ describe('DeviceCard', () => {
     expect(dot.style.backgroundColor).toBe('rgb(42, 46, 52)');
   });
 
+  it('shows Firmware unknown in Details when the version has not arrived', () => {
+    stubFetchRoutes({ 'GET /api/controllers/c1/firmware': NO_UPDATE });
+    renderDevices(<DeviceCard controller={CONTROLLERS[0]} live={undefined}
+      onControl={vi.fn()} onOpen={vi.fn()} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Details' }));
+    expect(document.querySelector('.device-card-details-body')?.textContent).toBe('Firmware unknown');
+  });
+
   it('keeps the brightness percent at full ink when the device is off', () => {
     stubFetchRoutes({ 'GET /api/controllers/c1/firmware': NO_UPDATE });
     renderDevices(<DeviceCard controller={CONTROLLERS[0]}
