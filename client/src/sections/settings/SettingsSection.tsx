@@ -208,7 +208,7 @@ export function SettingsSection() {
     setRescanError(null);
     try {
       const { controllers } = await rescanNow();
-      setRescanMessage(`Re-scan complete — ${controllers.length} controller(s) known.`);
+      setRescanMessage(`Re-scan complete. ${controllers.length} controller(s) known.`);
     } catch (e: unknown) {
       setRescanError(e instanceof Error ? e.message : 'Re-scan failed');
     }
@@ -348,7 +348,7 @@ export function SettingsSection() {
               <Field
                 label="Look up an address"
                 htmlFor="settings-address-lookup"
-                hint="Sends this query to OpenStreetMap's Nominatim geocoding service over the internet — the only outbound call this app makes besides checking for firmware updates. Nothing is sent until you choose Find."
+                hint="Sends this query to OpenStreetMap's Nominatim geocoding service over the internet. The only outbound call this app makes besides checking for firmware updates. Nothing is sent until you choose Find."
               >
                 <div className="settings-address-row">
                   <input
@@ -478,7 +478,7 @@ export function SettingsSection() {
                   {' '}({Math.max(1, Math.round(latestBackup.size / 1024))} KB). {backups.length} kept.
                 </p>
               ) : (
-                <p className="empty-state">No automatic backups yet — the first is written within the hour.</p>
+                <p className="empty-state">No automatic backups yet. The first is written within the hour.</p>
               )}
               {olderBackups.length > 0 && (
                 <details className="settings-backup-all">

@@ -128,7 +128,7 @@ export function MasterBar({
       <button
         type="button"
         className="all-off-btn"
-        aria-label="Turn all devices off"
+        aria-label="All off"
         disabled={controllers.length === 0 || busy}
         onClick={() => { void turnAllOff(); }}
       >

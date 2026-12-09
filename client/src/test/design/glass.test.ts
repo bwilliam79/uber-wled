@@ -96,6 +96,31 @@ describe('liquid glass rules stay off the light theme', () => {
     expect(rowFlat).toBeTruthy();
   });
 
+  it('paints a disabled primary as muted glass, not a dim green fill', () => {
+    const withoutComments = glass.replace(/\/\*[\s\S]*?\*\//g, '');
+    const blocks = withoutComments.split('}');
+    const rule = blocks.find((block) => block.includes('.ui-btn-primary:disabled'));
+    expect(rule).toBeTruthy();
+    expect(rule).toContain(':root:not([data-theme="light"])');
+    expect(rule).toContain('background: var(--glass-tint)');
+    expect(rule).toContain('color: var(--glass-muted)');
+    expect(rule).toContain('cursor: not-allowed');
+    expect(rule).toContain('opacity: 1');
+  });
+
+  it('keeps the More menu opaque at the panel tint and above the rows', () => {
+    const withoutComments = glass.replace(/\/\*[\s\S]*?\*\//g, '');
+    const blocks = withoutComments.split('}');
+    const rule = blocks.find((block) =>
+      block.includes('.ui-more-menu')
+      && /backdrop-filter\s*:\s*none/.test(block)
+      && block.includes('z-index: 40')
+    );
+    expect(rule).toBeTruthy();
+    expect(rule).toContain('var(--glass-tint)');
+    expect(rule).toContain('#0B0F14');
+  });
+
   it('lets diode dots shrink to the tray instead of clipping at 14px', () => {
     const diode = ui.slice(ui.indexOf('.ui-live-strip-diode .ui-live-diode'));
     const rule = diode.slice(0, diode.indexOf('}'));

@@ -32,7 +32,7 @@ export function EffectsTab({ effects, agg, onSelectEffect, onParamChange, onOpti
     <div className="effects-tab">
       <SearchInput value={query} onChange={setQuery} placeholder="Search effects" label="Search effects" />
       {agg.fxName === 'mixed' && (
-        <p className="cs-mixed-note">Targets are running different effects — pick one to sync them.</p>
+        <p className="cs-mixed-note">Targets are running different effects. Pick one to sync them.</p>
       )}
       <ul className="effect-list">
         {filtered.map((effect) => {

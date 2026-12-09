@@ -46,7 +46,7 @@ export function WifiForm({ cfg, busy, onSave }: ConfigFormProps) {
       </Field>
       <Field label="Network password" htmlFor="cfg-wifi-psk"
         hint={row0.pskl
-          ? `A ${row0.pskl}-character password is saved — leave blank to keep it`
+          ? `A ${row0.pskl}-character password is saved. Leave blank to keep it`
           : 'Leave blank to keep the saved password'}>
         <input id="cfg-wifi-psk" className="input" type="password" value={password}
           onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" />

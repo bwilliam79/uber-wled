@@ -219,7 +219,9 @@
   margin-bottom: var(--space-md);
 }
 
+.device-detail-titles { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
 .device-detail-titles h2 { margin: 0; }
+.device-card-host { display: flex; align-items: center; gap: 8px; margin: 0; }
 
 .info-tab, .segments-tab, .presets-tab-device, .config-tab, .update-tab {
   display: flex;

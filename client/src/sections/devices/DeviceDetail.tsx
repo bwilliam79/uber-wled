@@ -45,15 +45,14 @@ export function DeviceDetail({ controller, live, tab, onTabChange, onBack }: Dev
   return (
     <div className="device-detail">
       <header className="device-detail-header">
-        <nav className="device-breadcrumb" aria-label="Breadcrumb">
-          <button type="button" className="device-back" onClick={onBack} aria-label="Back to devices">
-            Devices
-          </button>
-          <span aria-hidden="true">/</span>
-          <span>Controller</span>
-        </nav>
         <div className="device-detail-titles">
-          <h2>{displayName}</h2>
+          <nav className="device-breadcrumb" aria-label="Breadcrumb">
+            <button type="button" className="device-back" onClick={onBack} aria-label="Back to devices">
+              Devices
+            </button>
+            <span aria-hidden="true">/</span>
+            <h2>{displayName}</h2>
+          </nav>
           <p className="device-card-host">
             <span className="ui-mono">{controller.host}</span>
             <button
@@ -73,7 +72,7 @@ export function DeviceDetail({ controller, live, tab, onTabChange, onBack }: Dev
             : <Chip variant="danger">Offline</Chip>}
       </header>
       <div ref={tabsRef}>
-        <Tabs label="Device tabs" tabs={TAB_ITEMS} active={tab}
+        <Tabs label="Device tabs" className="ui-tabs-pills" tabs={TAB_ITEMS} active={tab}
           onChange={(id) => onTabChange(id as DeviceTab)} />
       </div>
       {tab === 'info' && <InfoTab controller={controller} live={live} onRemoved={onBack} />}

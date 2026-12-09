@@ -2,7 +2,7 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import { screen, fireEvent, waitFor } from '@testing-library/react';
 import { InfoTab } from '../../sections/devices/InfoTab';
 import { renderDevices, stubFetchRoutes } from './helpers';
-import { CONTROLLERS, liveEntry } from './fixtures';
+import { CONTROLLERS, LIVE_INFO, liveEntry } from './fixtures';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -22,6 +22,20 @@ describe('InfoTab', () => {
     expect(screen.getByText('28 / 983 KiB')).toBeTruthy();
     expect(screen.getByText('48 RGBW')).toBeTruthy();
     expect(screen.getByText('AudioReactive')).toBeTruthy();
+  });
+
+  it('shows only the version when the build id is unknown', () => {
+    const info = { ...LIVE_INFO };
+    delete info.vid;
+    renderDevices(<InfoTab controller={CONTROLLERS[0]} live={liveEntry({ info })} onRemoved={vi.fn()} />);
+    expect(screen.getByText('16.0.0')).toBeTruthy();
+    expect(screen.queryByText(/build/)).toBeNull();
+    expect(screen.queryByText('\u2014')).toBeNull();
+  });
+
+  it('includes the build id when the device reports one', () => {
+    renderTab();
+    expect(screen.getByText('16.0.0 (build 2605030)')).toBeTruthy();
   });
 
   it('shows the live-output strip immediately, with no opt-in required', () => {

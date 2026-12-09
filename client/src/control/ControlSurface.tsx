@@ -360,7 +360,7 @@ export function ControlSurface({ targets, open, onClose }: ControlSurfaceProps) 
         {liveControlledNames.length > 0 && (
           <div className="cs-live-note" role="status">
             <strong>Live-controlled:</strong> {liveControlledNames.join(', ')} {liveControlledNames.length > 1 ? 'are' : 'is'} being
-            driven by realtime data (e.g. HyperHDR) — changes here are overwritten until that stops.
+            driven by realtime data (e.g. HyperHDR). Changes here are overwritten until that stops.
           </div>
         )}
 

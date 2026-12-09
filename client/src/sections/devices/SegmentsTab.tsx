@@ -181,7 +181,7 @@ export function SegmentsTab({ controllerId, ledCount, maxSeg }: SegmentsTabProps
   const createError = newStop === '' ? null : validateSegmentBounds(Number(newStart), Number(newStop), limit);
 
   if (segments.isLoading) return <Skeleton height="120px" />;
-  if (segments.isError) return <p role="alert">Could not load segments — is the device reachable?</p>;
+  if (segments.isError) return <p role="alert">Could not load segments. Is the device reachable?</p>;
 
   return (
     <div className="segments-tab">

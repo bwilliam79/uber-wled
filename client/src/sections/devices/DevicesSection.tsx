@@ -112,7 +112,7 @@ export function DevicesSection() {
       {tab === 'controllers' && (
         !controllers.isLoading && !controllers.isError && list.length === 0 ? (
           <p className="empty-state">
-            No controllers yet — discovery adds them automatically, or{' '}
+            No controllers yet. Discovery adds them automatically, or{' '}
             <a href="#/settings">Add a controller</a>.
           </p>
         ) : (
@@ -133,7 +133,7 @@ export function DevicesSection() {
       {tab === 'sync' && (
         activeSyncGroups.length === 0 ? (
           <p className="empty-state">
-            No active sync groups — create one and turn it on in the Sync section, and it
+            No active sync groups. Create one and turn it on in the Sync section, and it
             will show up here for whole-group control.
           </p>
         ) : (

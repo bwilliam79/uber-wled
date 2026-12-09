@@ -186,6 +186,9 @@ describe('FirmwareSection v2', () => {
 
     renderFirmware(<FirmwareSection onOpenDeviceUpdate={() => {}} />);
     await waitFor(() => expect(screen.getByRole('button', { name: 'Update eligible (2)' })).toBeTruthy());
+    const skipped = screen.getByText(/Skipped 1/);
+    expect(skipped.textContent).toBe('Skipped 1, not pinned, already current, or offline.');
+    expect(skipped.textContent).not.toContain('\u2014');
 
     fireEvent.click(screen.getByRole('button', { name: 'Update eligible (2)' }));
 

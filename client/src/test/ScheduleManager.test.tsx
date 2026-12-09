@@ -222,4 +222,62 @@ describe('ScheduleManager v2', () => {
       expect(fetchMock.mock.calls.some(([u]) => u === '/api/control/apply')).toBe(false);
     });
   });
+
+  it('separates the subline with a middle dot and spells out power', async () => {
+    vi.stubGlobal('fetch', vi.fn((url: string) => {
+      if (url === '/api/schedules') {
+        return Promise.resolve({
+          ok: true,
+          json: async () => [{
+            id: 's1', name: 'Weeknight', triggerType: 'weekly', cronExpr: null,
+            daysOfWeek: [1, 3, 5], timeOfDay: '18:00', offsetMinutes: 0,
+            latitude: null, longitude: null, groupId: 'g1', controllers: null,
+            actionType: 'theme', actionPayload: { themeId: 't1' },
+            offTrigger: null, enabled: true
+          }]
+        });
+      }
+      if (url === '/api/calendar-events') {
+        return Promise.resolve({
+          ok: true,
+          json: async () => [{
+            id: 'e1', name: 'Date A', category: 'custom',
+            dateRule: { kind: 'fixed', month: 11, day: 5 }, recursYearly: true, enabled: true,
+            groupId: null, controllers: [{ controllerId: 'c1', wledSegId: null }],
+            triggerTime: { type: 'fixed', time: '20:00' }, offTrigger: null,
+            actionType: 'power', actionPayload: { on: false }
+          }]
+        });
+      }
+      if (url === '/api/controllers') {
+        return Promise.resolve({
+          ok: true,
+          json: async () => [{ id: 'c1', name: 'Controller A', host: '192.0.2.10', source: 'manual', stale: false, pinnedAssetPattern: null }]
+        });
+      }
+      if (url === '/api/groups') {
+        return Promise.resolve({
+          ok: true,
+          json: async () => [{ id: 'g1', name: 'Room A', members: [] }]
+        });
+      }
+      if (url === '/api/themes') {
+        return Promise.resolve({
+          ok: true,
+          json: async () => [{ id: 't1', name: 'Theme A', effect: 0, palette: 0, colors: [[255, 140, 0]], brightness: 128, speed: 128, intensity: 128 }]
+        });
+      }
+      return Promise.resolve({ ok: true, json: async () => ({}) });
+    }));
+    renderWithQuery(<ScheduleManager />);
+    const week = await screen.findByRole('button', { name: 'Edit Weeknight' });
+    expect(week.querySelector('.schedule-row-sub')?.textContent).toBe('Mon Wed Fri · Theme A · Group Room A');
+    const dated = screen.getByRole('button', { name: 'Edit Date A' });
+    const sub = dated.querySelector('.schedule-row-sub')?.textContent ?? '';
+    expect(sub).toContain(' · ');
+    expect(sub).toContain('Power off');
+    expect(sub).toContain('Controller A');
+    expect(sub).not.toContain('Controller Controller');
+    expect(sub).not.toMatch(/power(?! )/);
+  });
 });

@@ -56,7 +56,7 @@ export function ConfigTab({ controllerId }: { controllerId: string }) {
     } catch {
       toast.show({
         title: 'Could not preview changes',
-        description: 'Dry-run failed — is the device reachable?',
+        description: 'Dry-run failed. Is the device reachable?',
         variant: 'error'
       });
     } finally {
@@ -92,7 +92,7 @@ export function ConfigTab({ controllerId }: { controllerId: string }) {
 
   if (config.isLoading) return <Skeleton height="200px" />;
   if (config.isError || !config.data) {
-    return <p role="alert">Could not load the device config — is it reachable?</p>;
+    return <p role="alert">Could not load the device config. Is it reachable?</p>;
   }
 
   const cfg = config.data as Cfg;

@@ -72,7 +72,7 @@ export function PresetImportModal({
         setDecisions(initialDecisions(p));
       })
       .catch(() => {
-        if (!cancelled) setError('Could not read presets from this controller — is it reachable?');
+        if (!cancelled) setError('Could not read presets from this controller. Is it reachable?');
       })
       .finally(() => !cancelled && setLoading(false));
     return () => { cancelled = true; };
@@ -177,7 +177,7 @@ export function PresetImportModal({
               <section className="preset-import-group">
                 <h4 className="cs-subhead">Already imported ({duplicates.length})</h4>
                 <p className="empty-state">
-                  {duplicates.map((c) => c.theme.name).join(', ')} — same name and settings already exist.
+                  {duplicates.map((c) => c.theme.name).join(', ')}. Same name and settings already exist.
                 </p>
               </section>
             )}

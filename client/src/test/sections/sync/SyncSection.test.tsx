@@ -79,6 +79,16 @@ describe('SyncSection', () => {
     expect(screen.getByText('Inactive')).toBeTruthy();
   });
 
+  it('joins member names with a comma', async () => {
+    stubFetchRoutes({
+      'GET /api/controllers': CONTROLLERS,
+      'GET /api/sync-groups': [{ ...EMPTY_GROUP, memberControllerIds: ['c1', 'c2'] }]
+    });
+    renderSync();
+    await waitFor(() => expect(screen.getByText('Cabinet, Porch')).toBeTruthy());
+    expect(screen.queryByText('CabinetPorch')).toBeNull();
+  });
+
   it('prefers the live device-reported name over the stored controller name, in both the member list and the create-modal picker', async () => {
     liveMap.set('c1', { reachable: true, state: {}, info: { name: 'Cabinet Lights v2', ver: '16.0.0', leds: { count: 48 }, arch: 'esp32' } });
     stubFetchRoutes({ 'GET /api/controllers': CONTROLLERS, 'GET /api/sync-groups': [EMPTY_GROUP] });

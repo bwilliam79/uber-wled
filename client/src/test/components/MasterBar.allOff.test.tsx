@@ -36,6 +36,13 @@ describe('MasterBar All off', () => {
     vi.mocked(applyControl).mockResolvedValue({ results: [] });
   });
 
+  it('exposes All off as the accessible name, including when the label is icon-only', () => {
+    renderBar();
+    const button = screen.getByRole('button', { name: 'All off' });
+    expect(button.getAttribute('aria-label')).toBe('All off');
+    expect(button.querySelector('.all-off-label')?.textContent).toBe('All off');
+  });
+
   it('calls applyControl for every controller with on false', async () => {
     vi.mocked(applyControl).mockResolvedValue({
       results: [
@@ -44,7 +51,7 @@ describe('MasterBar All off', () => {
       ]
     });
     renderBar();
-    fireEvent.click(screen.getByRole('button', { name: 'Turn all devices off' }));
+    fireEvent.click(screen.getByRole('button', { name: 'All off' }));
     expect(applyControl).toHaveBeenCalledWith(
       [
         { kind: 'controller', controllerId: 'c1' },
@@ -63,13 +70,13 @@ describe('MasterBar All off', () => {
       ]
     });
     renderBar();
-    fireEvent.click(screen.getByRole('button', { name: 'Turn all devices off' }));
+    fireEvent.click(screen.getByRole('button', { name: 'All off' }));
     expect(await screen.findByText('Could not turn off 1 of 2 devices')).toBeTruthy();
   });
 
   it('is disabled when there are no controllers', () => {
     renderBar([]);
-    expect((screen.getByRole('button', { name: 'Turn all devices off' }) as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByRole('button', { name: 'All off' }) as HTMLButtonElement).disabled).toBe(true);
     expect(applyControl).not.toHaveBeenCalled();
   });
 
@@ -81,7 +88,7 @@ describe('MasterBar All off', () => {
       ['c2', { reachable: false }]
     ]);
     renderBar(controllers, entries);
-    fireEvent.click(screen.getByRole('button', { name: 'Turn all devices off' }));
+    fireEvent.click(screen.getByRole('button', { name: 'All off' }));
     expect(applyControl).toHaveBeenCalledWith(
       [{ kind: 'controller', controllerId: 'c1' }],
       { on: false }
@@ -95,7 +102,7 @@ describe('MasterBar All off', () => {
       ['c2', { reachable: false }]
     ]);
     renderBar(controllers, entries);
-    fireEvent.click(screen.getByRole('button', { name: 'Turn all devices off' }));
+    fireEvent.click(screen.getByRole('button', { name: 'All off' }));
     expect(applyControl).not.toHaveBeenCalled();
     expect(await screen.findByText('All devices are offline, nothing to turn off')).toBeTruthy();
     expect(screen.queryByText('Turned everything off')).toBeNull();
@@ -104,7 +111,7 @@ describe('MasterBar All off', () => {
   it('toasts when the request throws', async () => {
     vi.mocked(applyControl).mockRejectedValue(new Error('network down'));
     renderBar();
-    fireEvent.click(screen.getByRole('button', { name: 'Turn all devices off' }));
+    fireEvent.click(screen.getByRole('button', { name: 'All off' }));
     expect(await screen.findByText('Failed to turn off')).toBeTruthy();
   });
 
@@ -114,7 +121,7 @@ describe('MasterBar All off', () => {
       () => new Promise((resolve) => { resolveRequest = resolve; })
     );
     renderBar();
-    const button = screen.getByRole('button', { name: 'Turn all devices off' });
+    const button = screen.getByRole('button', { name: 'All off' });
     fireEvent.click(button);
     fireEvent.click(button);
     expect(applyControl).toHaveBeenCalledTimes(1);

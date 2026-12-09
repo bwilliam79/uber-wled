@@ -31,6 +31,8 @@ describe('AddControllerCard', () => {
     renderWithQuery(<AddControllerCard />);
     const btn = screen.getByRole('button', { name: 'Add controller' }) as HTMLButtonElement;
     expect(btn.disabled).toBe(true);
+    expect(btn.className).toContain('ui-btn-primary');
+    expect(btn.getAttribute('aria-disabled')).not.toBe('false');
     fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Attic' } });
     expect(btn.disabled).toBe(true);
     fireEvent.change(screen.getByLabelText('Host or IP'), { target: { value: '192.0.2.60' } });

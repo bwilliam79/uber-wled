@@ -41,20 +41,25 @@ export function InfoTab({ controller, live, onRemoved }: InfoTabProps) {
   const [importing, setImporting] = useState(false);
 
   const [diagnosticsOpen, setDiagnosticsOpen] = useState(false);
+  const version = !info
+    ? 'Unknown'
+    : info.vid === undefined
+      ? info.ver
+      : `${info.ver} (build ${info.vid})`;
   const facts: [string, string][] = [
     ['IP address', info?.ip ?? controller.host],
-    ['MAC', info?.mac ?? '—'],
-    ['Version', info ? `${info.ver} (build ${info.vid ?? '—'})` : '—'],
-    ['Architecture', info?.arch ?? '—'],
-    ['Uptime', info?.uptime !== undefined ? humanizeUptime(info.uptime) : '—'],
+    ['MAC', info?.mac ?? 'Unknown'],
+    ['Version', version],
+    ['Architecture', info?.arch ?? 'Unknown'],
+    ['Uptime', info?.uptime !== undefined ? humanizeUptime(info.uptime) : 'Unknown'],
     ['WiFi signal', info?.wifi
       ? `${info.wifi.signal}% (${signalBars(info.wifi.signal)}/4 bars), channel ${info.wifi.channel}`
-      : '—'],
-    ['BSSID', info?.wifi?.bssid ?? '—'],
-    ['FPS', info?.leds.fps !== undefined ? String(info.leds.fps) : '—'],
-    ['Free heap', info?.freeheap !== undefined ? `${Math.round(info.freeheap / 1024)} KiB` : '—'],
-    ['Filesystem', info?.fs ? `${info.fs.u} / ${info.fs.t} KiB` : '—'],
-    ['LEDs', info ? `${info.leds.count}${info.leds.rgbw ? ' RGBW' : ''}` : '—'],
+      : 'Unknown'],
+    ['BSSID', info?.wifi?.bssid ?? 'Unknown'],
+    ['FPS', info?.leds.fps !== undefined ? String(info.leds.fps) : 'Unknown'],
+    ['Free heap', info?.freeheap !== undefined ? `${Math.round(info.freeheap / 1024)} KiB` : 'Unknown'],
+    ['Filesystem', info?.fs ? `${info.fs.u} / ${info.fs.t} KiB` : 'Unknown'],
+    ['LEDs', info ? `${info.leds.count}${info.leds.rgbw ? ' RGBW' : ''}` : 'Unknown'],
     ['Usermods', info?.u && Object.keys(info.u).length > 0 ? Object.keys(info.u).join(', ') : 'none']
   ];
 
@@ -65,7 +70,7 @@ export function InfoTab({ controller, live, onRemoved }: InfoTabProps) {
       setConfirmReboot(false);
       toast.show({
         title: 'Rebooting',
-        description: `${displayName} is restarting — it drops offline for a few seconds.`,
+        description: `${displayName} is restarting. It drops offline for a few seconds.`,
         variant: 'info'
       });
     } catch {

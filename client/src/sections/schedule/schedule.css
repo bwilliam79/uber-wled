@@ -49,7 +49,7 @@
 .schedule-row-sub {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0;
   font-size: 0.8125rem;
   color: var(--m1);
   max-width: 100%;
