@@ -569,6 +569,10 @@ included). Guardrails, because full parity includes footguns:
   at most two private `/24`s on the host after virtual interfaces are skipped.
   It does not contact the internet.
 
+## 2.23.0
+
+Liquid glass look for the dark theme: a blurred LED-streak wallpaper sits behind the app, and the nav rail, top bar and the panels on every page are frosted glass. The Devices view follows the liquid glass design: glass pill tabs, device cards that grow to fill the screen, round LED diodes in a taller tray, the address and pixel count under each device name, FPS in the status row, a sun icon by the brightness slider and a solid green Control button. A new All off button in the top bar turns off every device. The light theme keeps its previous materials. The All off button, the address line, FPS and the sun icon appear in both themes. Text contrast meets WCAG 2.2 AA.
+
 ## 2.22.2
 
 On a split game night, each existing segment of a split-assigned controller is halved into LSU and Arkansas. Corner shelves that were their own segment stay split between the two themes instead of falling entirely into the second half of the strip. A segment shorter than two LEDs stays on the LSU theme. The whole strip is halved only when there is nothing to split, or when the result would exceed the controller's max segment count.

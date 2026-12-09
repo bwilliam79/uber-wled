@@ -98,6 +98,7 @@ export function DevicesSection() {
       {controllers.isError && <p role="alert">Could not load controllers.</p>}
 
       <Tabs
+        className="ui-tabs-pills"
         label="Devices views"
         active={tab}
         onChange={(id) => setTab(id as 'controllers' | 'sync' | 'scenes')}

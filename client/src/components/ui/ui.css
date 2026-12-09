@@ -860,6 +860,38 @@
   opacity: 0.45;
 }
 
+/* Devices cards opt into round diodes. The bar strip is unchanged. */
+.ui-live-strip-diode {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+}
+
+.ui-live-strip-diode .ui-live-swatch,
+.ui-live-strip-diode.ui-live-strip-sm .ui-live-swatch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  height: auto;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  overflow: hidden;
+  opacity: 1;
+}
+
+.ui-live-strip-diode .ui-live-diode {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  min-width: 14px;
+  border-radius: 999px;
+}
+
 /* ---------- Toast ---------- */
 
 .ui-toast-stack {

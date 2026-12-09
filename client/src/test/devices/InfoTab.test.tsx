@@ -32,6 +32,7 @@ describe('InfoTab', () => {
     // loading placeholder rather than their configured color.
     expect(screen.getByTestId('live-swatch-c:0').style.backgroundColor).toBe('rgb(0, 0, 0)');
     expect(screen.getByTestId('live-swatch-c:1').style.backgroundColor).toBe('rgb(0, 0, 0)');
+    expect(strip.className).not.toContain('ui-live-strip-diode');
     expect(strip.children).toHaveLength(2);
   });
 

@@ -1,6 +1,8 @@
-import { useMemo, useRef } from 'react';
-import type { Controller } from '../api/client';
+import { useMemo, useRef, useState } from 'react';
+import { applyControl, type Controller } from '../api/client';
 import type { LiveStatusEntry } from '../api/live';
+import { LockGlyph, PowerGlyph } from './glyphs';
+import { useToast } from './ui/Toast';
 import { useTheme } from '../theme/ThemeProvider';
 
 /** Sun/moon glyphs inline (match the prototype); the app icon set has no sun/moon. */
@@ -33,6 +35,33 @@ export function MasterBar({
   live: ReadonlyMap<string, LiveStatusEntry>;
 }) {
   const { theme, setTheme } = useTheme();
+  const toast = useToast();
+  const [busy, setBusy] = useState(false);
+  const busyRef = useRef(false);
+
+  async function turnAllOff() {
+    if (busyRef.current || controllers.length === 0) return;
+    busyRef.current = true;
+    setBusy(true);
+    const targets = controllers.map((c) => ({ kind: 'controller' as const, controllerId: c.id }));
+    try {
+      const { results } = await applyControl(targets, { on: false });
+      const failed = results.filter((r) => !r.ok).length;
+      if (failed === 0) {
+        toast.show({ title: 'Turned everything off', variant: 'success' });
+      } else {
+        toast.show({
+          title: `Could not turn off ${failed} of ${results.length} devices`,
+          variant: 'error'
+        });
+      }
+    } catch {
+      toast.show({ title: 'Failed to turn off', variant: 'error' });
+    } finally {
+      busyRef.current = false;
+      setBusy(false);
+    }
+  }
 
   const onCount = useMemo(
     () => controllers.filter((c) => live.get(c.id)?.state?.on).length,
@@ -84,6 +113,17 @@ export function MasterBar({
           )}
         </div>
       </details>
+
+      <button
+        type="button"
+        className="all-off-btn"
+        aria-label="Turn all devices off"
+        disabled={controllers.length === 0 || busy}
+        onClick={() => { void turnAllOff(); }}
+      >
+        {controllers.length === 0 || busy ? <LockGlyph className="all-off-icon" /> : <PowerGlyph className="all-off-icon" />}
+        <span className="all-off-label">All off</span>
+      </button>
 
       <div className="theme-toggle" role="group" aria-label="Theme">
         <button

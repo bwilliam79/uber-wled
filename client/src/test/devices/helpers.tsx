@@ -3,6 +3,7 @@ import { render } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { vi } from 'vitest';
 import { ToastProvider } from '../../components/ui/Toast';
+import { ThemeProvider } from '../../theme/ThemeProvider';
 
 export function makeQueryClient(): QueryClient {
   return new QueryClient({
@@ -11,10 +12,13 @@ export function makeQueryClient(): QueryClient {
 }
 
 export function renderDevices(ui: ReactElement, client: QueryClient = makeQueryClient()) {
+  localStorage.setItem('uwled.theme', 'dark');
   function Providers({ children }: { children: ReactNode }) {
     return (
       <QueryClientProvider client={client}>
-        <ToastProvider>{children}</ToastProvider>
+        <ThemeProvider>
+          <ToastProvider>{children}</ToastProvider>
+        </ThemeProvider>
       </QueryClientProvider>
     );
   }

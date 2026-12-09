@@ -1,0 +1,633 @@
+/* Liquid glass, dark theme only. Light theme rules live in the existing
+   stylesheets and are not overridden here. backdrop-filter is on the
+   outermost panels only. Controls on a panel use a translucent fill. */
+
+:root:not([data-theme="light"]) body,
+:root:not([data-theme="light"]) #root {
+  background: #08090A;
+}
+
+:root:not([data-theme="light"]) .app-shell {
+  background: transparent;
+  isolation: isolate;
+}
+
+:root:not([data-theme="light"]) .app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: #08090A;
+  background-image:
+    linear-gradient(rgba(8, 9, 10, 0.25), rgba(8, 9, 10, 0.25)),
+    url('../assets/bg-wled-bokeh.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Outermost panels: rail, bar, cards, page lists. */
+:root:not([data-theme="light"]) .sidebar,
+:root:not([data-theme="light"]) .master-bar,
+:root:not([data-theme="light"]) .bottom-nav,
+:root:not([data-theme="light"]) .device-card,
+:root:not([data-theme="light"]) .schedule-row,
+:root:not([data-theme="light"]) .theme-list,
+:root:not([data-theme="light"]) .theme-form,
+:root:not([data-theme="light"]) .sync-group-list,
+:root:not([data-theme="light"]) .firmware-list,
+:root:not([data-theme="light"]) .settings-nav,
+:root:not([data-theme="light"]) .settings-pane,
+:root:not([data-theme="light"]) .info-tab,
+:root:not([data-theme="light"]) .segments-tab,
+:root:not([data-theme="light"]) .presets-tab-device,
+:root:not([data-theme="light"]) .config-tab,
+:root:not([data-theme="light"]) .update-tab,
+:root:not([data-theme="light"]) .ui-modal,
+:root:not([data-theme="light"]) .ui-more-menu,
+:root:not([data-theme="light"]) .result-panel,
+:root:not([data-theme="light"]) .ui-toast,
+:root:not([data-theme="light"]) .empty-state {
+  position: relative;
+  isolation: isolate;
+  background: var(--glass-tint);
+  backdrop-filter: var(--glass-blur) var(--glass-saturate);
+  -webkit-backdrop-filter: var(--glass-blur) var(--glass-saturate);
+  border-top: var(--glass-rim-tl);
+  border-left: var(--glass-rim-tl);
+  border-right: var(--glass-rim-br);
+  border-bottom: var(--glass-rim-br);
+  box-shadow: var(--glass-shadow), var(--glass-lens);
+}
+
+:root:not([data-theme="light"]) .sidebar::before,
+:root:not([data-theme="light"]) .master-bar::before,
+:root:not([data-theme="light"]) .bottom-nav::before,
+:root:not([data-theme="light"]) .device-card::before,
+:root:not([data-theme="light"]) .schedule-row::before,
+:root:not([data-theme="light"]) .theme-list::before,
+:root:not([data-theme="light"]) .theme-form::before,
+:root:not([data-theme="light"]) .sync-group-list::before,
+:root:not([data-theme="light"]) .firmware-list::before,
+:root:not([data-theme="light"]) .settings-nav::before,
+:root:not([data-theme="light"]) .settings-pane::before,
+:root:not([data-theme="light"]) .info-tab::before,
+:root:not([data-theme="light"]) .segments-tab::before,
+:root:not([data-theme="light"]) .presets-tab-device::before,
+:root:not([data-theme="light"]) .config-tab::before,
+:root:not([data-theme="light"]) .update-tab::before,
+:root:not([data-theme="light"]) .ui-modal::before,
+:root:not([data-theme="light"]) .ui-more-menu::before,
+:root:not([data-theme="light"]) .result-panel::before,
+:root:not([data-theme="light"]) .empty-state::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.08), transparent 45%);
+}
+
+/* Toast already uses ::before for its status dot. Lens stays in the shadow. */
+
+:root:not([data-theme="light"]) .theme-list,
+:root:not([data-theme="light"]) .sync-group-list,
+:root:not([data-theme="light"]) .firmware-list,
+:root:not([data-theme="light"]) .settings-nav,
+:root:not([data-theme="light"]) .settings-pane,
+:root:not([data-theme="light"]) .info-tab,
+:root:not([data-theme="light"]) .segments-tab,
+:root:not([data-theme="light"]) .presets-tab-device,
+:root:not([data-theme="light"]) .config-tab,
+:root:not([data-theme="light"]) .update-tab,
+:root:not([data-theme="light"]) .theme-form {
+  border-radius: 22px;
+  padding: 16px 20px;
+}
+
+:root:not([data-theme="light"]) .schedule-row {
+  border-radius: 22px;
+}
+
+:root:not([data-theme="light"]) .device-card {
+  border-radius: 22px;
+  padding: 28px;
+  gap: 20px;
+  justify-content: space-between;
+}
+
+:root:not([data-theme="light"]) .device-card:hover {
+  border-top-color: rgba(255, 255, 255, 0.5);
+  border-left-color: rgba(255, 255, 255, 0.5);
+  border-right-color: rgba(255, 255, 255, 0.5);
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+}
+
+:root:not([data-theme="light"]) .device-card-offline {
+  opacity: 1;
+  border-color: var(--glass-fault);
+  box-shadow: var(--glass-shadow), inset 0 0 0 1px var(--glass-fault);
+}
+
+:root:not([data-theme="light"]) .empty-state {
+  color: var(--glass-muted);
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.35);
+  border-radius: 22px;
+  text-align: center;
+  padding: 48px 24px;
+}
+
+/* One glass layer on a tab. Inner cards stay flat so glass does not stack. */
+:root:not([data-theme="light"]) .info-tab .ui-card,
+:root:not([data-theme="light"]) .segments-tab .ui-card,
+:root:not([data-theme="light"]) .presets-tab-device .ui-card,
+:root:not([data-theme="light"]) .config-tab .ui-card,
+:root:not([data-theme="light"]) .update-tab .ui-card,
+:root:not([data-theme="light"]) .settings-pane .ui-card,
+:root:not([data-theme="light"]) .theme-form .ui-card {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ---- Shell chrome ---- */
+
+:root:not([data-theme="light"]) .sidebar-link,
+:root:not([data-theme="light"]) .sidebar-version,
+:root:not([data-theme="light"]) .bottom-nav-item {
+  color: var(--glass-muted);
+}
+
+:root:not([data-theme="light"]) .sidebar-link.active {
+  color: var(--glass-green-text);
+  background: rgba(34, 197, 94, 0.18);
+}
+
+:root:not([data-theme="light"]) .bottom-nav-item.active {
+  color: var(--glass-green-text);
+}
+
+:root:not([data-theme="light"]) .sidebar-link-badge {
+  box-shadow: 0 0 0 2px #0B0F14;
+}
+
+:root:not([data-theme="light"]) .master-bar-title {
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 600;
+  color: var(--glass-ink);
+}
+
+:root:not([data-theme="light"]) .master-bar-sub,
+:root:not([data-theme="light"]) .themes-lede,
+:root:not([data-theme="light"]) .theme-row-meta,
+:root:not([data-theme="light"]) .settings-lede,
+:root:not([data-theme="light"]) .settings-group-hint,
+:root:not([data-theme="light"]) .settings-note,
+:root:not([data-theme="light"]) .settings-autobackup-size,
+:root:not([data-theme="light"]) .device-card-face-meta,
+:root:not([data-theme="light"]) .device-card-fps,
+:root:not([data-theme="light"]) .device-card-meta,
+:root:not([data-theme="light"]) .scenes-hint,
+:root:not([data-theme="light"]) .fact dt,
+:root:not([data-theme="light"]) .device-breadcrumb,
+:root:not([data-theme="light"]) .firmware-row-status,
+:root:not([data-theme="light"]) .firmware-skipped,
+:root:not([data-theme="light"]) .firmware-row-meta,
+:root:not([data-theme="light"]) .sync-section-intro,
+:root:not([data-theme="light"]) .sync-group-row-members,
+:root:not([data-theme="light"]) .schedule-row-sub,
+:root:not([data-theme="light"]) .schedule-row-time-small,
+:root:not([data-theme="light"]) .ui-field-label,
+:root:not([data-theme="light"]) .ui-field-hint,
+:root:not([data-theme="light"]) .ui-toast-desc,
+:root:not([data-theme="light"]) .info-live-hint {
+  color: var(--glass-muted);
+}
+
+:root:not([data-theme="light"]) .master-bar-status-text {
+  color: var(--glass-green-text);
+}
+
+:root:not([data-theme="light"]) .master-bar-offline {
+  color: var(--glass-fault-text);
+  background: rgba(224, 97, 79, 0.16);
+  border-color: var(--glass-fault);
+}
+
+:root:not([data-theme="light"]) .master-bar-offline-dot {
+  background: var(--glass-fault);
+}
+
+:root:not([data-theme="light"]) .theme-toggle {
+  height: 40px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--glass-tint-control);
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+  border-right: var(--glass-rim-br);
+  border-bottom: var(--glass-rim-br);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+:root:not([data-theme="light"]) .theme-toggle-btn {
+  width: 36px;
+  height: 32px;
+  border-radius: 999px;
+  color: var(--glass-muted);
+}
+
+:root:not([data-theme="light"]) .theme-toggle-btn.active {
+  background: rgba(34, 197, 94, 0.2);
+  color: var(--glass-green-text);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+:root:not([data-theme="light"]) .all-off-btn {
+  background: var(--glass-tint);
+  color: var(--glass-green-text);
+  border-top: var(--glass-rim-tl);
+  border-left: var(--glass-rim-tl);
+  border-right: var(--glass-rim-br);
+  border-bottom: var(--glass-rim-br);
+}
+
+:root:not([data-theme="light"]) .all-off-btn:disabled {
+  background: var(--glass-tint);
+  color: var(--glass-disabled);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+  opacity: 1;
+}
+
+/* ---- Devices ---- */
+
+:root:not([data-theme="light"]) .devices-section {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+}
+
+:root:not([data-theme="light"]) .devices-grid {
+  gap: 16px;
+}
+
+:root:not([data-theme="light"]) .devices-section > .ui-tabs.ui-tabs-pills {
+  align-self: flex-start;
+  width: auto;
+  gap: 0;
+  margin-bottom: 20px;
+  padding: 4px;
+  border: none;
+  border-radius: 999px;
+  overflow: visible;
+  background: var(--glass-tint-control);
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+  border-right: var(--glass-rim-br);
+  border-bottom: var(--glass-rim-br);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+:root:not([data-theme="light"]) .devices-section > .ui-tabs.ui-tabs-pills .ui-tab {
+  height: 36px;
+  min-height: 36px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--glass-muted);
+}
+
+:root:not([data-theme="light"]) .devices-section > .ui-tabs.ui-tabs-pills .ui-tab.active {
+  background: rgba(11, 15, 20, 0.55);
+  color: var(--glass-ink);
+  border-bottom-color: transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+:root:not([data-theme="light"]) .device-card-name {
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--glass-ink);
+}
+
+:root:not([data-theme="light"]) .device-card-face-meta,
+:root:not([data-theme="light"]) .device-card-fps {
+  font-size: 14px;
+}
+
+:root:not([data-theme="light"]) .device-card-bri {
+  color: var(--glass-ink);
+  opacity: 1;
+  font-size: 15px;
+}
+
+:root:not([data-theme="light"]) .device-card-sun {
+  color: var(--glass-muted);
+}
+
+:root:not([data-theme="light"]) .device-card-strip-well {
+  height: 64px;
+  border-radius: 12px;
+  background: rgba(5, 7, 10, 0.65);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  padding: 0 12px;
+}
+
+:root:not([data-theme="light"]) .device-card-open {
+  height: 40px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: none;
+  background: #22C55E;
+  color: var(--glass-on-green);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+:root:not([data-theme="light"]) .device-card-off .device-card-open,
+:root:not([data-theme="light"]) .device-card-offline .device-card-open {
+  background: var(--glass-tint-control);
+  color: var(--glass-ink);
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+  border-right: var(--glass-rim-br);
+  border-bottom: var(--glass-rim-br);
+}
+
+:root:not([data-theme="light"]) .device-card-details,
+:root:not([data-theme="light"]) .device-back,
+:root:not([data-theme="light"]) .device-copy-host {
+  align-self: flex-start;
+  min-height: 36px;
+  border-radius: 999px;
+  background: var(--glass-tint-control);
+  color: var(--glass-ink);
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+  border-right: var(--glass-rim-br);
+  border-bottom: var(--glass-rim-br);
+}
+
+:root:not([data-theme="light"]) .device-toggle:disabled {
+  opacity: 1;
+  background: var(--glass-tint);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+:root:not([data-theme="light"]) .device-card .ui-chip-success {
+  background: transparent;
+  color: var(--glass-green-text);
+  padding-left: 0;
+}
+
+:root:not([data-theme="light"]) .device-card .ui-chip-success::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #22C55E;
+  box-shadow: 0 0 8px #22C55E;
+}
+
+:root:not([data-theme="light"]) .device-status-off {
+  background: transparent;
+  color: var(--glass-muted);
+  padding-left: 0;
+}
+
+:root:not([data-theme="light"]) .device-status-off::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--glass-muted);
+}
+
+:root:not([data-theme="light"]) .device-card-offline .ui-chip-danger {
+  background: transparent;
+  color: var(--glass-fault-text);
+  padding-left: 0;
+}
+
+:root:not([data-theme="light"]) .device-status-triangle {
+  width: 16px;
+  height: 16px;
+  color: var(--glass-fault-text);
+  flex-shrink: 0;
+}
+
+:root:not([data-theme="light"]) .scene-chip {
+  background: var(--glass-tint-control);
+  color: var(--glass-ink);
+  border-radius: 999px;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+  border-right: var(--glass-rim-br);
+  border-bottom: var(--glass-rim-br);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+:root:not([data-theme="light"]) .settings-nav-btn[aria-selected="true"] {
+  background: rgba(34, 197, 94, 0.18);
+  color: var(--glass-green-text);
+  border-color: transparent;
+}
+
+:root:not([data-theme="light"]) .schedule-row.disabled .schedule-row-name,
+:root:not([data-theme="light"]) .schedule-row.disabled .schedule-row-time-big,
+:root:not([data-theme="light"]) .schedule-row.disabled .schedule-row-time-small {
+  color: var(--glass-disabled);
+}
+
+/* Slider thumb on device cards only. The Control surface keeps its slider. */
+:root:not([data-theme="light"]) .device-card .ui-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  background: linear-gradient(
+    to right,
+    #22C55E var(--ui-slider-fill),
+    rgba(255, 255, 255, 0.14) var(--ui-slider-fill)
+  );
+}
+
+:root:not([data-theme="light"]) .device-card .ui-slider::-webkit-slider-thumb {
+  width: 28px;
+  height: 20px;
+  margin-top: -7px;
+  border-radius: 999px;
+  background: var(--glass-tint-control);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+:root:not([data-theme="light"]) .device-card .ui-slider::-moz-range-track {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+:root:not([data-theme="light"]) .device-card .ui-slider::-moz-range-progress {
+  height: 6px;
+  background: #22C55E;
+}
+
+:root:not([data-theme="light"]) .device-card .ui-slider::-moz-range-thumb {
+  width: 28px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--glass-tint-control);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Loading band. Reduced motion (global.css) freezes animation. */
+:root:not([data-theme="light"]) .ui-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-tint);
+  isolation: isolate;
+}
+
+:root:not([data-theme="light"]) .ui-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+  transform: translateX(-120%);
+  animation: glass-shimmer 1.6s linear infinite;
+}
+
+@keyframes glass-shimmer {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(220%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-theme="light"]) .ui-skeleton::after {
+    animation: none;
+    transform: none;
+    opacity: 0.35;
+  }
+}
+
+:root:not([data-theme="light"]) :focus-visible {
+  outline: none;
+  box-shadow: var(--glass-focus);
+}
+
+@media (min-width: 900px) {
+  :root:not([data-theme="light"]) .app-shell {
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  :root:not([data-theme="light"]) .app-content {
+    height: 100svh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  :root:not([data-theme="light"]) .app-main {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  :root:not([data-theme="light"]) .devices-section {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  :root:not([data-theme="light"]) .devices-grid {
+    flex: 1 1 auto;
+    grid-auto-rows: minmax(280px, 1fr);
+  }
+
+  :root:not([data-theme="light"]) .device-card {
+    height: 100%;
+    min-height: 280px;
+    overflow: auto;
+  }
+}
+
+@media (max-width: 899px) {
+  :root:not([data-theme="light"]) .all-off-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  :root:not([data-theme="light"]) .all-off-btn {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root:not([data-theme="light"]) .sidebar,
+  :root:not([data-theme="light"]) .master-bar,
+  :root:not([data-theme="light"]) .bottom-nav,
+  :root:not([data-theme="light"]) .device-card,
+  :root:not([data-theme="light"]) .schedule-row,
+  :root:not([data-theme="light"]) .theme-list,
+  :root:not([data-theme="light"]) .theme-form,
+  :root:not([data-theme="light"]) .sync-group-list,
+  :root:not([data-theme="light"]) .firmware-list,
+  :root:not([data-theme="light"]) .settings-nav,
+  :root:not([data-theme="light"]) .settings-pane,
+  :root:not([data-theme="light"]) .info-tab,
+  :root:not([data-theme="light"]) .segments-tab,
+  :root:not([data-theme="light"]) .presets-tab-device,
+  :root:not([data-theme="light"]) .config-tab,
+  :root:not([data-theme="light"]) .update-tab,
+  :root:not([data-theme="light"]) .ui-modal,
+  :root:not([data-theme="light"]) .ui-more-menu,
+  :root:not([data-theme="light"]) .result-panel,
+  :root:not([data-theme="light"]) .ui-toast,
+  :root:not([data-theme="light"]) .empty-state {
+    background: #0B0F14;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root:not([data-theme="light"]) .sidebar,
+  :root:not([data-theme="light"]) .master-bar,
+  :root:not([data-theme="light"]) .bottom-nav,
+  :root:not([data-theme="light"]) .device-card,
+  :root:not([data-theme="light"]) .schedule-row,
+  :root:not([data-theme="light"]) .theme-list,
+  :root:not([data-theme="light"]) .theme-form,
+  :root:not([data-theme="light"]) .sync-group-list,
+  :root:not([data-theme="light"]) .firmware-list,
+  :root:not([data-theme="light"]) .settings-nav,
+  :root:not([data-theme="light"]) .settings-pane,
+  :root:not([data-theme="light"]) .info-tab,
+  :root:not([data-theme="light"]) .segments-tab,
+  :root:not([data-theme="light"]) .presets-tab-device,
+  :root:not([data-theme="light"]) .config-tab,
+  :root:not([data-theme="light"]) .update-tab,
+  :root:not([data-theme="light"]) .ui-modal,
+  :root:not([data-theme="light"]) .ui-more-menu,
+  :root:not([data-theme="light"]) .result-panel,
+  :root:not([data-theme="light"]) .ui-toast,
+  :root:not([data-theme="light"]) .empty-state {
+    background: rgba(11, 15, 20, 0.92);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
