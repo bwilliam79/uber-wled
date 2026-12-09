@@ -4,6 +4,7 @@ import { describe, it, expect } from 'vitest';
 const moduleUrl = import.meta.url;
 const tokens = readFileSync(new URL('../../design/tokens.css', moduleUrl), 'utf-8');
 const glass = readFileSync(new URL('../../design/glass.css', moduleUrl), 'utf-8');
+const ui = readFileSync(new URL('../../components/ui/ui.css', moduleUrl), 'utf-8');
 
 describe('liquid glass tokens (dark only)', () => {
   it.each([
@@ -43,5 +44,50 @@ describe('liquid glass rules stay off the light theme', () => {
     for (const block of touched) {
       expect(block).toContain(':root:not([data-theme="light"])');
     }
+  });
+
+  it('does not set position relative on the phone dock or the More menu', () => {
+    const withoutComments = glass.replace(/\/\*[\s\S]*?\*\//g, '');
+    const blocks = withoutComments.split('}');
+    const relative = blocks.filter((block) => /position:\s*relative/.test(block));
+    expect(relative.length).toBeGreaterThan(0);
+    for (const block of relative) {
+      expect(block).not.toContain('.bottom-nav');
+      expect(block).not.toContain('.ui-more-menu');
+    }
+  });
+
+  it('does not stack backdrop blur on nested panels or each schedule row', () => {
+    const withoutComments = glass.replace(/\/\*[\s\S]*?\*\//g, '');
+    const blocks = withoutComments.split('}');
+    const blurring = blocks.filter((block) =>
+      /backdrop-filter\s*:/.test(block) && !/backdrop-filter\s*:\s*none/.test(block)
+    );
+    expect(blurring.length).toBeGreaterThan(0);
+    for (const block of blurring) {
+      expect(block).not.toContain('.schedule-row');
+    }
+    const nestedFlat = blocks.find((block) =>
+      /backdrop-filter\s*:\s*none/.test(block)
+      && block.includes('.info-tab .result-panel')
+      && block.includes('.info-tab .empty-state')
+      && block.includes('.settings-pane .empty-state')
+      && block.includes('.schedule-list .empty-state')
+    );
+    expect(nestedFlat).toBeTruthy();
+    const rowFlat = blocks.find((block) =>
+      block.includes('.schedule-list .schedule-row') && /backdrop-filter\s*:\s*none/.test(block)
+    );
+    expect(rowFlat).toBeTruthy();
+  });
+
+  it('lets diode dots shrink to the tray instead of clipping at 14px', () => {
+    const diode = ui.slice(ui.indexOf('.ui-live-strip-diode .ui-live-diode'));
+    const rule = diode.slice(0, diode.indexOf('}'));
+    expect(rule).toContain('max-width: 14px');
+    expect(rule).toContain('min-width: 0');
+    expect(rule).toContain('flex: 1 1 0');
+    expect(rule).not.toContain('flex: 0 0 14px');
+    expect(rule).not.toContain('min-width: 14px');
   });
 });

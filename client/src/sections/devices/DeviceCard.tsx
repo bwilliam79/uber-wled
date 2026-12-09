@@ -185,14 +185,7 @@ export function DeviceCard({ controller, live, onControl, onOpen }: DeviceCardPr
         </button>
         {detailsOpen && (
           <div className="device-card-details-body">
-            <p className="device-card-meta ui-mono">
-              {controller.host}
-              {pxCount !== undefined && <> · {pxCount} px</>}
-              {info?.ver && <> · {info.ver}</>}
-            </p>
-            {info?.leds.fps !== undefined && !offline && (
-              <p className="device-card-fps ui-mono">{info.leds.fps} FPS</p>
-            )}
+            {info?.ver && <p className="device-card-meta ui-mono">{info.ver}</p>}
           </div>
         )}
       </div>

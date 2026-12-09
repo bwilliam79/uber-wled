@@ -24,8 +24,11 @@ describe('DeviceCard', () => {
     expect(details.getAttribute('aria-expanded')).toBe('false');
     fireEvent.click(details);
     expect(details.getAttribute('aria-expanded')).toBe('true');
-    expect(document.querySelector('.device-card-details-body')).toBeTruthy();
-    expect(screen.getByText(/16\.0\.0/)).toBeTruthy();
+    const detailsBody = document.querySelector('.device-card-details-body');
+    expect(detailsBody).toBeTruthy();
+    expect(detailsBody?.textContent).toContain('16.0.0');
+    expect(detailsBody?.textContent).not.toContain('203.0.113.86');
+    expect(detailsBody?.textContent).not.toMatch(/px|FPS/);
     const powerSwitch = screen.getByRole('switch', { name: 'Power for Cabinet Lights' });
     expect(powerSwitch.getAttribute('aria-checked')).toBe('true');
     const strip = screen.getByRole('img', { name: 'Live output' });

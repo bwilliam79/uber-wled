@@ -43,7 +43,18 @@ export function MasterBar({
     if (busyRef.current || controllers.length === 0) return;
     busyRef.current = true;
     setBusy(true);
-    const targets = controllers.map((c) => ({ kind: 'controller' as const, controllerId: c.id }));
+    const targets = controllers
+      .filter((c) => {
+        const entry = live.get(c.id);
+        return !(entry !== undefined && !entry.reachable);
+      })
+      .map((c) => ({ kind: 'controller' as const, controllerId: c.id }));
+    if (targets.length === 0) {
+      toast.show({ title: 'Turned everything off', variant: 'success' });
+      busyRef.current = false;
+      setBusy(false);
+      return;
+    }
     try {
       const { results } = await applyControl(targets, { on: false });
       const failed = results.filter((r) => !r.ok).length;

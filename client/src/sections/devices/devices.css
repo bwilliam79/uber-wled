@@ -186,10 +186,10 @@
 
 .device-card-controls { display: flex; align-items: center; gap: 12px; }
 .device-card-controls .ui-slider { flex: 1; }
-.device-card-bri { font-size: 15px; color: var(--text); width: 48px; text-align: right; opacity: 1; }
+.device-card-bri { font-size: 11px; color: var(--m1); width: 34px; text-align: right; opacity: 1; }
 
 .device-card-status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.device-card-fps { font-size: 10px; color: var(--m3); }
+.device-card-fps { font-size: 10px; color: var(--m1); }
 
 .device-card-open {
   margin-left: auto;

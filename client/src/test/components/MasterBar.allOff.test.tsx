@@ -20,11 +20,11 @@ function live(): Map<string, LiveStatusEntry> {
   return new Map();
 }
 
-function renderBar(list: Controller[] = controllers) {
+function renderBar(list: Controller[] = controllers, entries: Map<string, LiveStatusEntry> = live()) {
   return render(
     <ThemeProvider>
       <ToastProvider>
-        <MasterBar title="Devices" subtitle="controllers on the network" controllers={list} live={live()} />
+        <MasterBar title="Devices" subtitle="controllers on the network" controllers={list} live={entries} />
       </ToastProvider>
     </ThemeProvider>
   );
@@ -71,6 +71,29 @@ describe('MasterBar All off', () => {
     renderBar([]);
     expect((screen.getByRole('button', { name: 'Turn all devices off' }) as HTMLButtonElement).disabled).toBe(true);
     expect(applyControl).not.toHaveBeenCalled();
+  });
+
+  it('skips controllers already known to be offline', async () => {
+    vi.mocked(applyControl).mockResolvedValue({
+      results: [{ controllerId: 'c1', wledSegId: null, ok: true }]
+    });
+    const entries = new Map<string, LiveStatusEntry>([
+      ['c2', { reachable: false }]
+    ]);
+    renderBar(controllers, entries);
+    fireEvent.click(screen.getByRole('button', { name: 'Turn all devices off' }));
+    expect(applyControl).toHaveBeenCalledWith(
+      [{ kind: 'controller', controllerId: 'c1' }],
+      { on: false }
+    );
+    expect(await screen.findByText('Turned everything off')).toBeTruthy();
+  });
+
+  it('toasts when the request throws', async () => {
+    vi.mocked(applyControl).mockRejectedValue(new Error('network down'));
+    renderBar();
+    fireEvent.click(screen.getByRole('button', { name: 'Turn all devices off' }));
+    expect(await screen.findByText('Failed to turn off')).toBeTruthy();
   });
 
   it('sends one request when clicked again while the first is in flight', async () => {

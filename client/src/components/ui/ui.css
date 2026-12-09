@@ -873,22 +873,26 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 4px;
   height: auto;
   min-width: 0;
   padding: 0;
   border: none;
   background: transparent;
   border-radius: 0;
-  overflow: hidden;
+  overflow: visible;
   opacity: 1;
 }
 
+/* 14px when the tray is wide. Shrink together so a full row stays inside the card. */
 .ui-live-strip-diode .ui-live-diode {
-  width: 14px;
-  height: 14px;
-  flex: 0 0 14px;
-  min-width: 14px;
+  flex: 1 1 0;
+  width: auto;
+  height: auto;
+  max-width: 14px;
+  max-height: 14px;
+  aspect-ratio: 1;
+  min-width: 0;
   border-radius: 999px;
 }
 
