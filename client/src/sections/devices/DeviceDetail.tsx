@@ -2,6 +2,7 @@ import type { Controller } from '../../api/client';
 import type { LiveStatusEntry } from '../../api/live';
 import { cachedDeviceName } from '../../lib/deviceNames';
 import { useEffect, useRef } from 'react';
+import { useTheme } from '../../theme/ThemeProvider';
 import { Chip } from '../../components/ui/Chip';
 import { Tabs } from '../../components/ui/Tabs';
 import { ConfigTab } from './ConfigTab';
@@ -35,7 +36,13 @@ export function DeviceDetail({ controller, live, tab, onTabChange, onBack }: Dev
   // time (often a raw mDNS service name); prefer the live device-reported
   // name so this header stays consistent with the card the user just clicked.
   const displayName = live?.info?.name || cachedDeviceName(controller.id) || controller.name;
+  const { theme } = useTheme();
   const tabsRef = useRef<HTMLDivElement>(null);
+  const status = live === undefined
+    ? <Chip>Checking</Chip>
+    : live.reachable
+      ? <Chip variant="success">Online</Chip>
+      : <Chip variant="danger">Offline</Chip>;
 
   useEffect(() => {
     const selected = tabsRef.current?.querySelector<HTMLElement>('[aria-selected="true"]');
@@ -51,8 +58,14 @@ export function DeviceDetail({ controller, live, tab, onTabChange, onBack }: Dev
               Devices
             </button>
             <span aria-hidden="true">/</span>
-            <h2>{displayName}</h2>
+            {theme === 'dark' ? <span>{displayName}</span> : <h2>{displayName}</h2>}
           </nav>
+          {theme === 'dark' && (
+            <div className="device-detail-heading">
+              <h2>{displayName}</h2>
+              {status}
+            </div>
+          )}
           <p className="device-card-host">
             <span className="ui-mono">{controller.host}</span>
             <button
@@ -65,11 +78,7 @@ export function DeviceDetail({ controller, live, tab, onTabChange, onBack }: Dev
             </button>
           </p>
         </div>
-        {live === undefined
-          ? <Chip>Checking</Chip>
-          : live.reachable
-            ? <Chip variant="success">Online</Chip>
-            : <Chip variant="danger">Offline</Chip>}
+        {theme === 'light' && status}
       </header>
       <div ref={tabsRef}>
         <Tabs label="Device tabs" className="ui-tabs-pills" tabs={TAB_ITEMS} active={tab}

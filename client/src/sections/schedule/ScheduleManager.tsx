@@ -315,8 +315,8 @@ export function ScheduleManager() {
     return s.actionType ?? 'action';
   }
 
-  function subline(parts: Array<string | null | false | undefined>) {
-    return parts.filter((part): part is string => !!part);
+  function subline(parts: Array<string | null | false | undefined>): string {
+    return parts.filter((part): part is string => !!part).join(' \u00b7 ');
   }
 
   const loaded = !!groups.data && !!themes.data && controllers.data !== undefined;
@@ -392,12 +392,7 @@ export function ScheduleManager() {
                 >
                   <span className="schedule-row-name">{s.name}</span>
                   <span className="schedule-row-sub">
-                    {subline([daysLabel(s), actionLabel(s), offLabel(s), targetLabel(s)]).map((part, i) => (
-                      <span key={`${part}-${i}`}>
-                        {i > 0 && <span aria-hidden="true">{' · '}</span>}
-                        <span>{part}</span>
-                      </span>
-                    ))}
+                    {subline([daysLabel(s), actionLabel(s), offLabel(s), targetLabel(s)])}
                   </span>
                 </button>
                 <Toggle
@@ -428,12 +423,7 @@ export function ScheduleManager() {
                 >
                   <span className="schedule-row-name">{e.name}</span>
                   <span className="schedule-row-sub">
-                    {subline([eventDateLabel(e), actionLabel(e), offLabel(e), targetLabel(e)]).map((part, i) => (
-                      <span key={`${part}-${i}`}>
-                        {i > 0 && <span aria-hidden="true">{' · '}</span>}
-                        <span>{part}</span>
-                      </span>
-                    ))}
+                    {subline([eventDateLabel(e), actionLabel(e), offLabel(e), targetLabel(e)])}
                   </span>
                 </button>
                 <Toggle

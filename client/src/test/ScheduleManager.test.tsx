@@ -195,9 +195,8 @@ describe('ScheduleManager v2', () => {
       renderWithQuery(<ScheduleManager />);
       await screen.findByText('Evening glow');
       // Row sub-line is "{days} · {theme} · {target}".
-      expect(screen.getByText('Mon Wed')).toBeTruthy();
-      expect(screen.getByText('Spooky')).toBeTruthy();
-      expect(screen.getByText('Group Front')).toBeTruthy();
+      expect(screen.getByRole('button', { name: 'Edit Evening glow' }).querySelector('.schedule-row-sub')?.textContent)
+        .toBe('Mon Wed \u00b7 Spooky \u00b7 Group Front');
     });
 
     it('Edit pre-fills the form and PATCHes (not POST) on Save, skipping the preview dance entirely', async () => {
@@ -271,13 +270,10 @@ describe('ScheduleManager v2', () => {
     }));
     renderWithQuery(<ScheduleManager />);
     const week = await screen.findByRole('button', { name: 'Edit Weeknight' });
-    expect(week.querySelector('.schedule-row-sub')?.textContent).toBe('Mon Wed Fri · Theme A · Group Room A');
+    expect(week.querySelector('.schedule-row-sub')?.textContent)
+      .toBe('Mon Wed Fri \u00b7 Theme A \u00b7 Group Room A');
     const dated = screen.getByRole('button', { name: 'Edit Date A' });
-    const sub = dated.querySelector('.schedule-row-sub')?.textContent ?? '';
-    expect(sub).toContain(' · ');
-    expect(sub).toContain('Power off');
-    expect(sub).toContain('Controller A');
-    expect(sub).not.toContain('Controller Controller');
-    expect(sub).not.toMatch(/power(?! )/);
+    expect(dated.querySelector('.schedule-row-sub')?.textContent)
+      .toBe('Nov 5 \u00b7 Power off \u00b7 Controller A');
   });
 });

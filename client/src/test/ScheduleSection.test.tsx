@@ -44,9 +44,8 @@ describe('ScheduleSection (unified list)', () => {
     stub();
     renderWithQuery(<ScheduleSection />);
     expect(await screen.findByText('Halloween')).toBeTruthy();
-    expect(screen.getByText('Oct 31')).toBeTruthy();
-    expect(screen.getByText('Spooky')).toBeTruthy();
-    expect(screen.getByText('Group Front')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Edit Halloween' }).querySelector('.schedule-row-sub')?.textContent)
+      .toBe('Oct 31 \u00b7 Spooky \u00b7 Group Front');
   });
 
   it('shows the dashed "New schedule" add row', async () => {
