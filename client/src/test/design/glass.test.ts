@@ -117,8 +117,15 @@ describe('liquid glass rules stay off the light theme', () => {
       && block.includes('z-index: 40')
     );
     expect(rule).toBeTruthy();
-    expect(rule).toContain('var(--glass-tint)');
-    expect(rule).toContain('#0B0F14');
+    expect(rule).toContain(':root:not([data-theme="light"])');
+    expect(rule).toMatch(/backdrop-filter\s*:\s*none/);
+    expect(rule).toMatch(/-webkit-backdrop-filter\s*:\s*none/);
+    expect(rule).toMatch(/background:\s*#0B0F14/);
+    expect(rule).not.toMatch(/rgba\(/);
+    expect(rule).not.toContain('var(--glass-tint)');
+    expect(rule).not.toMatch(/blur\(/);
+    expect(rule).toContain('isolation: isolate');
+    expect(rule).not.toMatch(/position\s*:/);
   });
 
   it('lets diode dots shrink to the tray instead of clipping at 14px', () => {

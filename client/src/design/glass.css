@@ -634,10 +634,11 @@
 }
 
 :root:not([data-theme="light"]) .ui-more-menu {
-  background-color: #0B0F14;
-  background-image: linear-gradient(var(--glass-tint), var(--glass-tint));
+  /* Solid tint, no alpha. A translucent layer lets the next row's toggle show through. */
+  background: #0B0F14;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+  isolation: isolate;
   z-index: 40;
 }
 
@@ -714,7 +715,6 @@
   :root:not([data-theme="light"]) .config-tab,
   :root:not([data-theme="light"]) .update-tab,
   :root:not([data-theme="light"]) .ui-modal,
-  :root:not([data-theme="light"]) .ui-more-menu,
   :root:not([data-theme="light"]) .result-panel,
   :root:not([data-theme="light"]) .ui-toast,
   :root:not([data-theme="light"]) .empty-state {
