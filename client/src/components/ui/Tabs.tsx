@@ -11,9 +11,10 @@ export interface TabsProps {
   active: string;
   onChange: (id: string) => void;
   label?: string;
+  className?: string;
 }
 
-export function Tabs({ tabs, active, onChange, label }: TabsProps) {
+export function Tabs({ tabs, active, onChange, label, className }: TabsProps) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 
   function handleKeyDown(e: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -26,7 +27,7 @@ export function Tabs({ tabs, active, onChange, label }: TabsProps) {
   }
 
   return (
-    <div role="tablist" aria-label={label} className="ui-tabs">
+    <div role="tablist" aria-label={label} className={`ui-tabs${className ? ` ${className}` : ''}`}>
       {tabs.map((tab, i) => {
         const isActive = tab.id === active;
         return (

@@ -1,4 +1,5 @@
-import { Children, cloneElement, isValidElement, useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { Children, cloneElement, isValidElement, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { menuPlacement, visibleScrollBounds } from './menuPlacement';
 
 /**
  * Accessible overflow menu. Children stay mounted while closed so file inputs
@@ -15,9 +16,24 @@ export function MoreMenu({
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const [flip, setFlip] = useState({ up: false, left: false });
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();
+
+  useLayoutEffect(() => {
+    if (!open) return;
+    const button = buttonRef.current;
+    const menu = rootRef.current?.querySelector<HTMLElement>('[role="menu"]');
+    if (!button || !menu) return;
+    const rect = button.getBoundingClientRect();
+    const bounds = visibleScrollBounds(button);
+    setFlip(menuPlacement(
+      { top: rect.top, bottom: rect.bottom, left: rect.left },
+      { height: menu.offsetHeight, width: menu.offsetWidth },
+      bounds
+    ));
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -60,7 +76,7 @@ export function MoreMenu({
   }, [open]);
 
   return (
-    <div className="ui-more" ref={rootRef}>
+    <div className={`ui-more${open ? ' is-open' : ''}`} ref={rootRef}>
       <button
         ref={buttonRef}
         type="button"
@@ -73,7 +89,12 @@ export function MoreMenu({
       >
         {label}
       </button>
-      <div id={menuId} role="menu" hidden={!open} className="ui-more-menu">
+      <div
+        id={menuId}
+        role="menu"
+        hidden={!open}
+        className={`ui-more-menu${flip.up ? ' ui-more-menu-up' : ''}${flip.left ? ' ui-more-menu-left' : ''}`}
+      >
         {Children.map(children, (child) =>
           isValidElement(child) ? cloneElement(child, { role: 'menuitem' } as { role: 'menuitem' }) : child
         )}

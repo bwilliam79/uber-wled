@@ -285,6 +285,32 @@ a.sidebar-version-update:hover {
   color: var(--accent);
 }
 
+.all-off-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--w12);
+  background: var(--w6);
+  color: var(--accent-text);
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.all-off-btn:disabled {
+  cursor: not-allowed;
+  color: var(--m2);
+}
+
+.all-off-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
 /* Sun/moon theme toggle */
 .theme-toggle {
   display: inline-flex;
@@ -317,6 +343,27 @@ a.sidebar-version-update:hover {
 .theme-toggle-btn svg {
   width: 15px;
   height: 15px;
+}
+
+@media (max-width: 899px) {
+  .master-bar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .master-bar-titles {
+    flex: 1 1 100%;
+  }
+
+  .master-bar-spacer {
+    display: none;
+  }
+
+  .master-bar-sub {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 
 @media (max-width: 720px) {

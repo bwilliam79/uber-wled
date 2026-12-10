@@ -195,7 +195,7 @@ export function ScheduleManager() {
     }
     if (failures.length > 0) {
       setRevertError(
-        `Failed to revert some lights to their pre-preview state — they may still be showing the previewed look: ${failures.join('; ')}`
+        `Failed to revert some lights to their pre-preview state. They may still be showing the previewed look: ${failures.join('; ')}`
       );
       return false;
     }
@@ -293,7 +293,9 @@ export function ScheduleManager() {
           || c.controllerId;
         return c.wledSegId === null ? name : `${name} (segment ${c.wledSegId})`;
       });
-      return `Controller${names.length > 1 ? 's' : ''} ${names.join(', ')}`;
+      const joined = names.join(', ');
+      if (/^controllers?\b/i.test(joined)) return joined;
+      return `Controller${names.length > 1 ? 's' : ''} ${joined}`;
     }
     const group = (groups.data ?? []).find((g) => g.id === s.groupId);
     if (!group?.name) return 'No action set';
@@ -302,11 +304,19 @@ export function ScheduleManager() {
 
   function themeName(s: { actionPayload: unknown }): string {
     const themeId = (s.actionPayload as { themeId?: string } | null)?.themeId;
-    return (themes.data ?? []).find((t) => t.id === themeId)?.name ?? themeId ?? '—';
+    return (themes.data ?? []).find((t) => t.id === themeId)?.name ?? themeId ?? 'Unknown';
   }
   // Action label shared by both row kinds (theme name, or the raw action).
   function actionLabel(s: { actionType: string | null; actionPayload: unknown }): string {
-    return s.actionType === 'theme' ? themeName(s) : (s.actionType ?? 'action');
+    if (s.actionType === 'theme') return themeName(s);
+    if (s.actionType === 'power') {
+      return (s.actionPayload as { on?: boolean } | null)?.on === true ? 'Power on' : 'Power off';
+    }
+    return s.actionType ?? 'action';
+  }
+
+  function subline(parts: Array<string | null | false | undefined>): string {
+    return parts.filter((part): part is string => !!part).join(' \u00b7 ');
   }
 
   const loaded = !!groups.data && !!themes.data && controllers.data !== undefined;
@@ -382,10 +392,7 @@ export function ScheduleManager() {
                 >
                   <span className="schedule-row-name">{s.name}</span>
                   <span className="schedule-row-sub">
-                    <span>{daysLabel(s)}</span>
-                    <span>{actionLabel(s)}</span>
-                    {offLabel(s) && <span>{offLabel(s)}</span>}
-                    <span>{targetLabel(s)}</span>
+                    {subline([daysLabel(s), actionLabel(s), offLabel(s), targetLabel(s)])}
                   </span>
                 </button>
                 <Toggle
@@ -416,10 +423,7 @@ export function ScheduleManager() {
                 >
                   <span className="schedule-row-name">{e.name}</span>
                   <span className="schedule-row-sub">
-                    <span>{eventDateLabel(e)}</span>
-                    <span>{actionLabel(e)}</span>
-                    {offLabel(e) && <span>{offLabel(e)}</span>}
-                    <span>{targetLabel(e)}</span>
+                    {subline([eventDateLabel(e), actionLabel(e), offLabel(e), targetLabel(e)])}
                   </span>
                 </button>
                 <Toggle

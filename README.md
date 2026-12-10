@@ -569,6 +569,10 @@ included). Guardrails, because full parity includes footguns:
   at most two private `/24`s on the host after virtual interfaces are skipped.
   It does not contact the internet.
 
+## 2.23.0
+
+Liquid glass look for the dark theme: a blurred LED-streak wallpaper sits behind the app, and the nav rail, top bar and the panels on every page are frosted glass. The Devices view follows the liquid glass design: glass pill tabs, device cards that grow to fill the screen, round LED diodes in a taller tray, the address and pixel count under each device name, FPS in the status row, a sun icon by the brightness slider and a solid green Control button. A new All off button in the top bar turns off every device. The light theme keeps its previous materials. Both themes get the All off button, the address line, FPS, the sun icon, a lock glyph on disabled controls, a warning triangle beside Offline, and an Off chip in place of Online when a device is off. The wallpaper is `client/src/assets/bg-wled-bokeh.jpg`, generated for this design as diagonal blurred LED streaks (green, warm white, amber, teal) on near-black. It is original art bundled with the app, not a third-party image, so it has no separate license. Text contrast meets WCAG 2.2 AA.
+
 ## 2.22.2
 
 On a split game night, each existing segment of a split-assigned controller is halved into LSU and Arkansas. Corner shelves that were their own segment stay split between the two themes instead of falling entirely into the second half of the strip. A segment shorter than two LEDs stays on the LSU theme. The whole strip is halved only when there is nothing to split, or when the result would exceed the controller's max segment count.

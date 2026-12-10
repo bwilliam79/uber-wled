@@ -73,7 +73,7 @@ export function DevicePresetsTab({ controllerId }: { controllerId: string }) {
   }
 
   if (presets.isLoading) return <Skeleton height="120px" />;
-  if (presets.isError) return <p role="alert">Could not load presets — is the device reachable?</p>;
+  if (presets.isError) return <p role="alert">Could not load presets. Is the device reachable?</p>;
 
   const list = presets.data ?? [];
 

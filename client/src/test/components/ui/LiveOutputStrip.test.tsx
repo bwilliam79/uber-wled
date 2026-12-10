@@ -49,6 +49,17 @@ describe('LiveOutputStrip', () => {
     expect(screen.getByRole('img', { name: 'Live output' }).children).toHaveLength(0);
   });
 
+  it('renders round diodes only when shape is diode', () => {
+    const { rerender } = render(<LiveOutputStrip swatches={SWATCHES} />);
+    expect(screen.getByRole('img', { name: 'Live output' }).className).not.toContain('ui-live-strip-diode');
+    rerender(<LiveOutputStrip swatches={SWATCHES} shape="diode" />);
+    const strip = screen.getByRole('img', { name: 'Live output' });
+    expect(strip.className).toContain('ui-live-strip-diode');
+    const off = strip.querySelector('[data-testid="live-swatch-c1:1"] .ui-live-diode') as HTMLElement;
+    expect(off.style.backgroundColor).toBe('rgb(42, 46, 52)');
+    expect(off.style.boxShadow).toBe('none');
+  });
+
   it('applies the sm size modifier class', () => {
     render(<LiveOutputStrip swatches={SWATCHES} size="sm" />);
     expect(screen.getByRole('img', { name: 'Live output' }).className).toContain('ui-live-strip-sm');

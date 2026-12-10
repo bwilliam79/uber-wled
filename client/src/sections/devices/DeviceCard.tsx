@@ -6,10 +6,12 @@ import { useFirmwareStatus } from '../../api/queries';
 import { Chip } from '../../components/ui/Chip';
 import { Slider } from '../../components/ui/Slider';
 import { LiveOutputStrip } from '../../components/ui/LiveOutputStrip';
+import { LockGlyph, SunGlyph, WarningTriangle } from '../../components/glyphs';
 import { swatchesForEntry } from '../../lib/liveOutputSwatches';
 import { cachedDeviceName } from '../../lib/deviceNames';
 import { throttle } from '../../lib/throttle';
 import { ChevronRightIcon } from '../../components/icons';
+import { useTheme } from '../../theme/ThemeProvider';
 import './devices.css';
 
 export interface DeviceCardProps {
@@ -22,6 +24,7 @@ export interface DeviceCardProps {
 const BRIGHTNESS_THROTTLE_MS = 120;
 
 export function DeviceCard({ controller, live, onControl, onOpen }: DeviceCardProps) {
+  const { theme } = useTheme();
   const firmware = useFirmwareStatus(controller.id);
   const info = live?.info;
   const state = live?.state;
@@ -49,6 +52,8 @@ export function DeviceCard({ controller, live, onControl, onOpen }: DeviceCardPr
   const on = override.on ?? state?.on ?? false;
   const bri = override.bri ?? state?.bri ?? 0;
   const briPct = Math.round((bri / 255) * 100);
+  const dimBrightness = offline || !on;
+  const pxCount = info?.leds.count;
 
   const pushBri = useRef(
     throttle((v: number) => {
@@ -68,102 +73,122 @@ export function DeviceCard({ controller, live, onControl, onOpen }: DeviceCardPr
   }
 
   return (
-    <div className={`device-card ui-card${offline ? ' device-card-offline' : ''}`}>
-      <div className="device-card-top">
-        <button
-          type="button"
-          className="device-card-title"
-          onClick={() => onOpen(controller.id)}
-          aria-label={`Open ${displayName}`}
-        >
-          <span className="device-card-name">{displayName}</span>
-          <ChevronRightIcon className="device-card-chevron" />
-        </button>
-        <button
-          type="button"
-          className={`device-toggle${on ? ' on' : ''}`}
-          role="switch"
-          aria-checked={on}
-          aria-label={`Power for ${displayName}`}
-          disabled={offline}
-          onClick={togglePower}
-        >
-          <span className="device-toggle-knob" />
-        </button>
-      </div>
-
-      <button
-        type="button"
-        className="device-card-strip-well"
-        onClick={() => onOpen(controller.id)}
-        aria-label={`Open live view for ${displayName}`}
-      >
-        <LiveOutputStrip
-          swatches={swatchesForEntry(live, livePixels)}
-          size="sm"
-          className="device-card-live-strip"
-        />
-      </button>
-
-      <div className="device-card-controls">
-        <Slider
-          min={0}
-          max={255}
-          value={bri}
-          onChange={setBrightness}
-          label={`Brightness for ${displayName}`}
-          disabled={offline || !on}
-        />
-        <span className="device-card-bri ui-mono">{briPct}%</span>
-      </div>
-
-      <div className="device-card-status">
-        {offline ? (
-          <Chip variant="danger">Offline</Chip>
-        ) : live === undefined ? (
-          <Chip>Checking</Chip>
-        ) : (
-          <Chip variant="success">Online</Chip>
-        )}
-        {!offline && controller.stale && <Chip variant="warning">Stale</Chip>}
-        {!offline && info?.live && (
-          <Chip
-            variant="accent"
-            title={`Driven by realtime data${info.lip ? ` from ${info.lip}` : ''}${info.lm ? ` (${info.lm})` : ''} — app changes are overwritten while this is active`}
+    <div className={`device-card ui-card${offline ? ' device-card-offline' : ''}${on ? '' : ' device-card-off'}`}>
+      <div className="device-card-main">
+        <div className="device-card-top">
+          <button
+            type="button"
+            className="device-card-title"
+            onClick={() => onOpen(controller.id)}
+            aria-label={`Open ${displayName}`}
           >
-            Live
-          </Chip>
-        )}
-        {firmware.data?.updateAvailable && <Chip variant="warning">Update</Chip>}
+            <span className="device-card-name">{displayName}</span>
+            <ChevronRightIcon className="device-card-chevron" />
+          </button>
+          <span className="device-toggle-wrap">
+            {offline && <LockGlyph className="device-toggle-lock" />}
+            <button
+              type="button"
+              className={`device-toggle${on ? ' on' : ''}`}
+              role="switch"
+              aria-checked={on}
+              aria-label={`Power for ${displayName}`}
+              disabled={offline}
+              onClick={togglePower}
+            >
+              <span className="device-toggle-knob" />
+            </button>
+          </span>
+        </div>
+
+        <p className="device-card-face-meta ui-mono">
+          {controller.host}
+          {pxCount !== undefined && <> · {pxCount} px</>}
+        </p>
+
         <button
           type="button"
-          className="device-card-open"
-          onClick={() => onControl(controller.id)}
-          aria-label={`Control ${displayName}`}
+          className="device-card-strip-well"
+          onClick={() => onOpen(controller.id)}
+          aria-label={`Open live view for ${displayName}`}
         >
-          Control
+          <LiveOutputStrip
+            swatches={swatchesForEntry(live, livePixels)}
+            size="sm"
+            shape={theme === 'dark' ? 'diode' : 'bar'}
+            className="device-card-live-strip"
+          />
         </button>
-      </div>
-      <button
-        type="button"
-        className="device-card-details"
-        aria-expanded={detailsOpen}
-        onClick={() => setDetailsOpen((open) => !open)}
-      >
-        Details
-      </button>
-      {detailsOpen && (
-        <div className="device-card-details-body">
-          <p className="device-card-meta ui-mono">
-            {controller.host}
-            {info?.leds.count !== undefined && <> · {info.leds.count} px</>}
-            {info?.ver && <> · {info.ver}</>}
-          </p>
-          {info?.leds.fps !== undefined && !offline && (
-            <p className="device-card-fps ui-mono">{info.leds.fps} FPS</p>
-          )}
+
+        <div className="device-card-controls">
+          <span className={`device-card-sun${dimBrightness ? ' is-dimmed' : ''}`}>
+            <SunGlyph />
+          </span>
+          <span className={`device-card-slider${dimBrightness ? ' is-dimmed' : ''}`}>
+            <Slider
+              min={0}
+              max={255}
+              value={bri}
+              onChange={setBrightness}
+              label={`Brightness for ${displayName}`}
+              disabled={dimBrightness}
+            />
+          </span>
+          {dimBrightness && <LockGlyph className="device-card-lock" />}
+          <span className="device-card-bri ui-mono">{briPct}%</span>
         </div>
-      )}
+      </div>
+
+      <div className="device-card-foot">
+        <div className="device-card-status">
+          {offline ? (
+            <>
+              <WarningTriangle className="device-status-triangle" />
+              <Chip variant="danger">Offline</Chip>
+            </>
+          ) : live === undefined ? (
+            <Chip>Checking</Chip>
+          ) : on ? (
+            <Chip variant="success">Online</Chip>
+          ) : (
+            <Chip className="device-status-off">Off</Chip>
+          )}
+          {!offline && controller.stale && <Chip variant="warning">Stale</Chip>}
+          {!offline && info?.live && (
+            <Chip
+              variant="accent"
+              title={`Driven by realtime data${info.lip ? ` from ${info.lip}` : ''}${info.lm ? ` (${info.lm})` : ''}. App changes are overwritten while this is active.`}
+            >
+              Live
+            </Chip>
+          )}
+          {firmware.data?.updateAvailable && <Chip variant="warning">Update</Chip>}
+          {info?.leds.fps !== undefined && !offline && (
+            <span className="device-card-fps ui-mono">{info.leds.fps} FPS</span>
+          )}
+          <button
+            type="button"
+            className="device-card-open"
+            onClick={() => onControl(controller.id)}
+            aria-label={`Control ${displayName}`}
+          >
+            Control
+          </button>
+        </div>
+        <button
+          type="button"
+          className="device-card-details"
+          aria-expanded={detailsOpen}
+          onClick={() => setDetailsOpen((open) => !open)}
+        >
+          Details
+        </button>
+        {detailsOpen && (
+          <div className="device-card-details-body">
+            <p className="device-card-meta ui-mono">{info?.ver ?? 'Firmware unknown'}</p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

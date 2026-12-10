@@ -29,7 +29,7 @@ export function AdvancedJsonForm({ cfg, busy, onSave }: ConfigFormProps) {
     <Card className="config-form">
       <h3>Advanced (raw JSON)</h3>
       <p className="config-warning" role="note">
-        Full cfg.json parity — usermod settings and every exotic section live here. The same
+        Full cfg.json parity. Usermod settings and every exotic section live here. The same
         dry-run diff preview runs before anything is written; only paths you actually changed
         are shown and applied.
       </p>

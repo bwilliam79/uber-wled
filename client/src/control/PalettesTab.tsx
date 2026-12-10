@@ -21,7 +21,7 @@ export function PalettesTab({ palettes, agg, onSelectPalette }: PalettesTabProps
     <div className="palettes-tab">
       <SearchInput value={query} onChange={setQuery} placeholder="Search palettes" label="Search palettes" />
       {agg.palName === 'mixed' && (
-        <p className="cs-mixed-note">Targets are using different palettes — pick one to sync them.</p>
+        <p className="cs-mixed-note">Targets are using different palettes. Pick one to sync them.</p>
       )}
       <ul className="palette-list">
         {filtered.map((palette) => {

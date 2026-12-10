@@ -105,7 +105,7 @@ function SyncGroupRow({
         <details className="sync-members" open>
           <summary>{names.length} controller{names.length === 1 ? '' : 's'}</summary>
           <span className="sync-group-row-members">
-            {names.length === 0 ? 'No controllers yet' : names.map((name) => <span key={name}>{name}</span>)}
+            {names.length === 0 ? 'No controllers yet' : names.join(', ')}
           </span>
         </details>
         {conflict && (
@@ -329,7 +329,7 @@ export function SyncSection() {
         <p>
           Delete “{deleteTarget?.name}”? {deleteTarget?.active
             ? 'Its members will stop broadcasting sync first.'
-            : 'This only removes the group from uber-wled — no device settings change.'}
+            : 'This only removes the group from uber-wled. No device settings change.'}
         </p>
       </Modal>
     </section>

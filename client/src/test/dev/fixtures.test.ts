@@ -20,7 +20,9 @@ function dump(): string {
 describe('dev fixtures', () => {
   it('returns populated lists and ignores writes', () => {
     const controllers = fixtureJson('/api/controllers', 'GET') as { name: string }[];
-    expect(controllers.map((item) => item.name)).toEqual(['Controller A', 'Controller B']);
+    expect(controllers.map((item) => item.name)).toEqual([
+      'Controller A', 'Controller B', 'Controller C', 'Controller D'
+    ]);
     expect((fixtureJson('/api/themes', 'GET') as unknown[]).length).toBeGreaterThan(0);
     expect((fixtureJson('/api/schedules', 'GET') as unknown[]).length).toBeGreaterThan(0);
     expect((fixtureJson('/api/sync-groups', 'GET') as unknown[]).length).toBeGreaterThan(0);

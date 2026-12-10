@@ -32,12 +32,12 @@ export function LedHardwareForm({ cfg, busy, onSave }: ConfigFormProps) {
     <Card className="config-form">
       <h3>LED &amp; Hardware</h3>
       <p className="config-warning" role="note">
-        Changing pins or output types can stop LED output or strand the device — every save here
+        Changing pins or output types can stop LED output or strand the device. Every save here
         previews the exact diff and asks again before writing.
       </p>
       <div className="config-form-grid">
         <Field label="Total LED count (derived)" htmlFor="cfg-led-total"
-          hint="Sum of every output's length below — not independently editable">
+          hint="Sum of every output's length below, not independently editable">
           <input id="cfg-led-total" className="input" type="number" value={total} readOnly disabled />
         </Field>
         <Field label="Max current (mA, 0 = unlimited)" htmlFor="cfg-led-maxpwr">

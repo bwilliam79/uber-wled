@@ -48,7 +48,7 @@ export function DiffConfirmModal({
       }
     >
       {diff.length === 0 ? (
-        <p className="diff-empty">No changes — the device already matches this form.</p>
+        <p className="diff-empty">No changes. The device already matches this form.</p>
       ) : (
         <ul className="diff-list">
           {diff.map((entry) => (
@@ -67,14 +67,14 @@ export function DiffConfirmModal({
       {rebootRequired && (
         <p className="diff-reboot-note" role="status">
           <Chip variant="warning">Reboot required</Chip> The device reboots (or must be rebooted)
-          before these changes take effect — lights blink out for a few seconds.
+          before these changes take effect. Lights blink out for a few seconds.
         </p>
       )}
       {risky && (
         <div className="diff-risk-warning" role="alert">
           <p>
             <strong>This change touches WiFi or GPIO settings.</strong> A wrong SSID, password, or
-            pin assignment can strand the device off the network or stop its LED output entirely —
+            pin assignment can strand the device off the network or stop its LED output entirely.
             recovery may require joining its WLED-AP fallback or reflashing over USB.
           </p>
           <label className="diff-risk-ack">

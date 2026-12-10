@@ -85,7 +85,7 @@ describe('SettingsSection v2', () => {
     renderWithQuery(<SettingsSection />);
     fireEvent.click(await screen.findByRole('tab', { name: /Polling & discovery/ }));
     fireEvent.click(await screen.findByText('Re-scan now'));
-    await waitFor(() => expect(screen.getByText(/Re-scan complete — 2 controller/i)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/Re-scan complete. 2 controller/i)).toBeTruthy());
   });
 
 

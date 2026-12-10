@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import type { Controller } from '../../api/client';
 import type { LiveStatusEntry } from '../../api/live';
 import { MasterBar } from '../../components/MasterBar';
+import { ToastProvider } from '../../components/ui/Toast';
 import { ThemeProvider } from '../../theme/ThemeProvider';
 
 const controllers: Controller[] = [
@@ -16,7 +17,9 @@ function live(): Map<string, LiveStatusEntry> {
 function bar(title: string) {
   return (
     <ThemeProvider>
-      <MasterBar title={title} subtitle="controllers on the network" controllers={controllers} live={live()} />
+      <ToastProvider>
+        <MasterBar title={title} subtitle="controllers on the network" controllers={controllers} live={live()} />
+      </ToastProvider>
     </ThemeProvider>
   );
 }

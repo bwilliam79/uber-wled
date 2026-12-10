@@ -70,6 +70,16 @@ describe('ControlSurface', () => {
     expect(slider.value).toBe('150'); // optimistic
   });
 
+  it('keeps the bar live strip rather than the devices diode tray', () => {
+    setupMocks(new Map([
+      ['cA', liveEntry(makeState([makeSeg(0)], { on: true }))]
+    ]));
+    render(<ControlSurface targets={[TWO_TARGETS[0]]} open onClose={vi.fn()} />);
+    const strip = screen.getByRole('img', { name: 'Live output' });
+    expect(strip.className).not.toContain('ui-live-strip-diode');
+    expect(strip.getAttribute('data-shape')).not.toBe('diode');
+  });
+
   it('sends a top-level power patch from the master toggle', () => {
     setupMocks(new Map([
       ['cA', liveEntry(makeState([makeSeg(0, { on: false })], { on: false }))],

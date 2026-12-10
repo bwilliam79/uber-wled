@@ -16,6 +16,7 @@ import { installDevFixtures } from './dev/fixtures'
 installDevFixtures()
 import { ToastProvider } from './components/ui'
 import { ThemeProvider } from './theme/ThemeProvider'
+import './design/glass.css'
 
 const queryClient = createQueryClient()
 

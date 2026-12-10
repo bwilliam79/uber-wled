@@ -43,7 +43,7 @@ export function AssetPickerModal({
         <p className="controller-meta">
           {isOverride
             ? `Currently pinned to "${currentPattern}". Choosing a different asset below replaces that pin for future updates.`
-            : 'Ambiguous chip family — choose the exact asset for this device. This is remembered for future updates.'}
+            : 'Ambiguous chip family. Choose the exact asset for this device. This is remembered for future updates.'}
         </p>
         <ul className="asset-picker-list">
           {orderedAssets.map((a) => {

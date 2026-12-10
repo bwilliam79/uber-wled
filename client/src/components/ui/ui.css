@@ -610,11 +610,13 @@
 }
 
 .ui-more { position: relative; display: inline-flex; }
+.ui-more.is-open,
+.schedule-row:has(.ui-more.is-open) { z-index: 5; }
 .ui-more-menu {
   position: absolute;
   top: calc(100% + 6px);
   right: 0;
-  z-index: 30;
+  z-index: 40;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -625,6 +627,16 @@
   border: 1px solid var(--m1);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-md);
+}
+.ui-more-menu-up {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+.ui-more-menu-left {
+  top: 0;
+  right: calc(100% + 6px);
+  bottom: auto;
+  left: auto;
 }
 .ui-more-menu[hidden] { display: none !important; }
 .ui-more-menu .ui-btn { justify-content: flex-start; width: 100%; }
@@ -858,6 +870,42 @@
 .ui-live-swatch-pending {
   border-style: dashed;
   opacity: 0.45;
+}
+
+/* Devices cards opt into round diodes. The bar strip is unchanged. */
+.ui-live-strip-diode {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+}
+
+.ui-live-strip-diode .ui-live-swatch,
+.ui-live-strip-diode.ui-live-strip-sm .ui-live-swatch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  height: auto;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+  opacity: 1;
+}
+
+/* 14px when the tray is wide. Shrink together so a full row stays inside the card. */
+.ui-live-strip-diode .ui-live-diode {
+  flex: 1 1 0;
+  width: auto;
+  height: auto;
+  max-width: 14px;
+  max-height: 14px;
+  aspect-ratio: 1;
+  min-width: 0;
+  border-radius: 999px;
 }
 
 /* ---------- Toast ---------- */

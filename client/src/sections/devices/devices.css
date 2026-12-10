@@ -105,6 +105,69 @@
 
 .device-card-meta { font-size: 10px; color: var(--m3); margin: 0; }
 
+.device-card-main,
+.device-card-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.device-card-face-meta {
+  margin: -8px 0 0;
+  font-size: 14px;
+  color: var(--m1);
+}
+
+.device-card-sun,
+.device-card-lock,
+.device-toggle-lock {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--m1);
+}
+
+.device-card-sun svg,
+.device-card-sun {
+  width: 20px;
+  height: 20px;
+}
+
+.device-card-lock,
+.device-toggle-lock,
+.device-status-triangle {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.device-status-triangle {
+  color: var(--danger);
+}
+
+.device-card-sun.is-dimmed,
+.device-card-slider.is-dimmed {
+  opacity: 0.45;
+}
+
+.device-card-slider {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+.device-card-slider.is-dimmed .ui-slider:disabled {
+  opacity: 1;
+}
+
+.device-toggle-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
 /* LED strip on a dark housing in both themes so glow reads like real light. */
 .device-card-strip-well {
   display: flex;
@@ -123,10 +186,10 @@
 
 .device-card-controls { display: flex; align-items: center; gap: 12px; }
 .device-card-controls .ui-slider { flex: 1; }
-.device-card-bri { font-size: 11px; color: var(--m1); width: 34px; text-align: right; }
+.device-card-bri { font-size: 11px; color: var(--m1); width: 34px; text-align: right; opacity: 1; }
 
 .device-card-status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.device-card-fps { font-size: 10px; color: var(--m3); }
+.device-card-fps { font-size: 10px; color: var(--m1); }
 
 .device-card-open {
   margin-left: auto;
@@ -156,7 +219,9 @@
   margin-bottom: var(--space-md);
 }
 
+.device-detail-titles { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
 .device-detail-titles h2 { margin: 0; }
+.device-card-host { display: flex; align-items: center; gap: 8px; margin: 0; }
 
 .info-tab, .segments-tab, .presets-tab-device, .config-tab, .update-tab {
   display: flex;

@@ -14,7 +14,7 @@ export function PresetsTab({ themes, devicePresets, onApplyTheme, onApplyDeviceP
     <div className="presets-tab">
       <h4 className="cs-subhead">Themes</h4>
       {themes.length === 0 && (
-        <p className="empty-state">No themes yet — create one in the Themes section.</p>
+        <p className="empty-state">No themes yet. Create one in the Themes section.</p>
       )}
       <ul className="preset-list">
         {themes.map((theme) => (

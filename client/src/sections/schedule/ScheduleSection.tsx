@@ -21,7 +21,7 @@ export function ScheduleSection() {
         queryClient.invalidateQueries({ queryKey: ['calendarEvents'] })
       ]);
       const summary = `${r.schedules} schedule${r.schedules === 1 ? '' : 's'} + ${r.calendarEvents} event${r.calendarEvents === 1 ? '' : 's'}`;
-      const skipNote = r.skipped > 0 ? ` (${r.skipped} skipped — referenced a room/controller not on this instance)` : '';
+      const skipNote = r.skipped > 0 ? ` (${r.skipped} skipped, referenced a room/controller not on this instance)` : '';
       toast.show({ title: `Imported ${summary}${skipNote}`, variant: r.skipped > 0 ? 'error' : 'success' });
     } catch (err) {
       toast.show({ title: 'Schedule import failed', description: (err as Error).message, variant: 'error' });

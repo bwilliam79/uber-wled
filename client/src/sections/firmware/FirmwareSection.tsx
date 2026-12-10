@@ -180,14 +180,14 @@ export function FirmwareSection({
       </div>
       {controllers.data && controllers.data.length > 0 && updatableControllers.length < controllers.data.length && (
         <p className="firmware-skipped">
-          Skipped {controllers.data.length - updatableControllers.length} — not pinned, already current, or offline.
+          Skipped {controllers.data.length - updatableControllers.length}, not pinned, already current, or offline.
         </p>
       )}
       {batch && (
         <ResultPanel title="Batch results" onDismiss={() => setBatch(null)}>
           <ul>
             {batch.map((row) => (
-              <li key={row.id}>{row.name}: {row.ok ? 'Updated' : `Failed — ${row.error ?? 'update failed'}`}</li>
+              <li key={row.id}>{row.name}: {row.ok ? 'Updated' : `Failed. ${row.error ?? 'update failed'}`}</li>
             ))}
           </ul>
         </ResultPanel>

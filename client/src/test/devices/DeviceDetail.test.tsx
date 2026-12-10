@@ -56,6 +56,17 @@ describe('DeviceDetail', () => {
     expect(onBack).toHaveBeenCalledOnce();
   });
 
+  it('shows the name as the page heading with the status badge on that row', () => {
+    renderDetail();
+    const heading = screen.getByRole('heading', { name: 'Cabinet Lights' });
+    expect(heading.textContent).toBe('Cabinet Lights');
+    const row = heading.closest('.device-detail-heading');
+    expect(row).toBeTruthy();
+    expect(row?.contains(heading)).toBe(true);
+    expect(row?.textContent).toContain('Online');
+    expect(screen.getByRole('navigation', { name: 'Breadcrumb' }).textContent).toContain('Cabinet Lights');
+  });
+
   it('shows the offline chip for an unreachable device', () => {
     renderDetail('info', { live: { reachable: false } });
     expect(screen.getAllByText('Offline').length).toBeGreaterThan(0);

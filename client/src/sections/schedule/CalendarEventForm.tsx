@@ -128,8 +128,8 @@ export function CalendarEventForm({
               {(() => {
                 const resolved = resolveDate(initialEvent.dateRule, new Date().getFullYear());
                 return resolved
-                  ? `Computed date — ${resolved.month}/${resolved.day} this year, can't be edited here`
-                  : "Computed date — can't be edited here";
+                  ? `Computed date, ${resolved.month}/${resolved.day} this year, can't be edited here`
+                  : "Computed date, can't be edited here";
               })()}
             </p>
           </Field>
