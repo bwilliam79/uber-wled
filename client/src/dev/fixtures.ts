@@ -122,9 +122,9 @@ export function fixtureJson(url: string, method: string): unknown | undefined {
   if (path === '/api/groups') return GROUPS;
   if (path === '/api/sync-groups') return SYNC_GROUPS;
   if (path === '/api/settings') return SETTINGS;
-  if (path === '/api/version') return { version: '2.23.0' };
+  if (path === '/api/version') return { version: '2.24.0' };
   if (path === '/api/app-update') {
-    return { currentVersion: '2.23.0', latestVersion: '2.23.0', updateAvailable: false, repoUrl: 'https://example.invalid/uber-wled' };
+    return { currentVersion: '2.24.0', latestVersion: '2.24.0', updateAvailable: false, repoUrl: 'https://example.invalid/uber-wled' };
   }
   if (path === '/api/auto-backups') return [];
   const firmwareMatch = path.match(/^\/api\/controllers\/([^/]+)\/firmware$/);

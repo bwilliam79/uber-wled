@@ -102,10 +102,11 @@
   --accent-soft: rgba(34,197,94,.12);
 }
 
-/* Liquid glass tokens. Dark theme only: the light theme block below does not
-   set these, and every rule that uses them is scoped to
-   :root:not([data-theme="light"]). Existing token values above stay put. */
+/* Liquid glass tokens. Dark values below are the shipped 2.23.0 material.
+   Light Glass (2.24.0) sets the same names under [data-theme="light"].
+   Shared rules in glass.css read these variables. */
 :root:not([data-theme="light"]) {
+  --glass-base: #08090A;
   --glass-tint: rgba(11, 15, 20, 0.80);
   --glass-tint-control: rgba(11, 15, 20, 0.45);
   --glass-blur: blur(24px);
@@ -114,15 +115,47 @@
   --glass-rim-tl: 1px solid rgba(255, 255, 255, 0.35);
   --glass-rim-br: 1px solid rgba(255, 255, 255, 0.12);
   --glass-lens: inset 0 0 0 1px rgba(255, 255, 255, 0.03), inset 18px 18px 40px -20px rgba(255, 255, 255, 0.06), inset -2px -2px 10px -4px rgba(0, 0, 0, 0.3);
+  --glass-sheen: radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.08), transparent 45%);
   --glass-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --glass-hover-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --glass-hover-rim: rgba(255, 255, 255, 0.5);
   --glass-focus: 0 0 0 2px #0B0F14, 0 0 0 4px #FFFFFF;
   --glass-ink: #F4F4F5;
   --glass-muted: #B4B9C2;
   --glass-green-text: #4ADE80;
+  --glass-green-fill: #22C55E;
+  --glass-green-strong: #22C55E;
   --glass-on-green: #052E16;
   --glass-disabled: #6B7280;
   --glass-fault: #E0614F;
   --glass-fault-text: #F2917F;
+  --glass-fault-fill: rgba(224, 97, 79, 0.16);
+  --glass-warning-text: #ffb020;
+  --glass-active-fill: rgba(34, 197, 94, 0.18);
+  --glass-toggle-active: rgba(34, 197, 94, 0.2);
+  --glass-divider: rgba(255, 255, 255, 0.08);
+  --glass-empty-border: rgba(255, 255, 255, 0.35);
+  --glass-control-rim-top: 1px solid rgba(255, 255, 255, 0.4);
+  --glass-control-rim-side: 1px solid rgba(255, 255, 255, 0.3);
+  --glass-control-inset: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --glass-menu: #0B0F14;
+  --glass-fallback: #0B0F14;
+  --glass-fallback-soft: rgba(11, 15, 20, 0.92);
+  --glass-badge-ring: 0 0 0 2px #0B0F14;
+  --glass-track: rgba(255, 255, 255, 0.14);
+  --glass-slider-fill: #22C55E;
+  --glass-tab-active: rgba(11, 15, 20, 0.55);
+  --glass-tab-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --glass-thumb-border: 1px solid rgba(255, 255, 255, 0.5);
+  --glass-thumb-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 2px 6px rgba(0, 0, 0, 0.5);
+  --glass-disabled-border: 1px solid rgba(255, 255, 255, 0.12);
+  --glass-skeleton: var(--glass-tint);
+  --glass-skeleton-shine: rgba(255, 255, 255, 0.14);
+  --glass-active-inset: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+  --glass-open-border: none;
+  --glass-toggle-disabled-bg: var(--glass-tint);
+  --glass-toggle-disabled-border: 1px solid rgba(255, 255, 255, 0.12);
+  --glass-control-boundary: rgba(255, 255, 255, 0.28);
 }
 
 /* Light theme: override only the values that differ; the bridge aliases
@@ -160,6 +193,59 @@
 
   --glow-accent: 0 0 10px rgba(22,163,74,.35);
   --glow-accent-strong: 0 0 14px rgba(22,163,74,.55);
+
+  /* Light Glass. Text tokens pass WCAG 2.2 AA on an 84% white frost,
+     including the absolute bound of that frost over pure black. */
+  --glass-base: #FFFFFF;
+  --glass-tint: rgba(255, 255, 255, 0.84);
+  --glass-tint-control: rgba(255, 255, 255, 0.62);
+  --glass-blur: blur(24px);
+  --glass-blur-control: blur(18px);
+  --glass-saturate: saturate(170%);
+  --glass-rim-tl: 1px solid rgba(255, 255, 255, 0.95);
+  --glass-rim-br: 1px solid rgba(71, 85, 105, 0.32);
+  --glass-lens: inset 0 1px 0 rgba(255, 255, 255, 0.90), inset 1px 0 0 rgba(255, 255, 255, 0.60), inset 18px 18px 40px -20px rgba(255, 255, 255, 0.70);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 42%);
+  --glass-shadow: 0 14px 34px rgba(30, 41, 59, 0.14), 0 2px 6px rgba(30, 41, 59, 0.06);
+  --glass-hover-shadow: 0 18px 40px rgba(30, 41, 59, 0.18);
+  --glass-hover-rim: rgba(21, 128, 61, 0.55);
+  --glass-focus: 0 0 0 2px #FFFFFF, 0 0 0 4px #0B3B22;
+  --glass-ink: #14171C;
+  --glass-muted: #4B5260;
+  --glass-green-text: #166534;
+  --glass-green-fill: #22C55E;
+  --glass-green-strong: #15803D;
+  --glass-on-green: #052E16;
+  --glass-disabled: #6B7280;
+  --glass-fault: #DC2626;
+  --glass-fault-text: #B42318;
+  --glass-fault-fill: rgba(220, 38, 38, 0.12);
+  --glass-warning-text: #854D0E;
+  --glass-active-fill: rgba(21, 128, 61, 0.10);
+  --glass-toggle-active: rgba(21, 128, 61, 0.10);
+  --glass-divider: rgba(71, 85, 105, 0.18);
+  --glass-empty-border: rgba(71, 85, 105, 0.55);
+  --glass-control-rim-top: 1px solid rgba(255, 255, 255, 0.95);
+  --glass-control-rim-side: 1px solid rgba(255, 255, 255, 0.95);
+  --glass-control-inset: inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --glass-menu: #F7F8FA;
+  --glass-fallback: #F7F8FA;
+  --glass-fallback-soft: rgba(255, 255, 255, 0.94);
+  --glass-badge-ring: 0 0 0 2px #FFFFFF;
+  --glass-track: #6B7280;
+  --glass-slider-fill: #15803D;
+  --glass-tab-active: rgba(255, 255, 255, 0.92);
+  --glass-tab-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 2px 8px rgba(30, 41, 59, 0.08);
+  --glass-thumb-border: 1px solid #374151;
+  --glass-thumb-shadow: 0 1px 3px rgba(30, 41, 59, 0.18);
+  --glass-disabled-border: 1px solid rgba(71, 85, 105, 0.28);
+  --glass-skeleton: rgba(71, 85, 105, 0.14);
+  --glass-skeleton-shine: rgba(255, 255, 255, 0.75);
+  --glass-active-inset: inset 0 0 0 1px rgba(21, 128, 61, 0.28);
+  --glass-open-border: 1px solid #15803D;
+  --glass-toggle-disabled-bg: #D1D5DB;
+  --glass-toggle-disabled-border: 1px solid #9CA3AF;
+  --glass-control-boundary: #5F6773;
 }
 
 /* Desktop density: phone keeps full touch-target sizing; mouse input at

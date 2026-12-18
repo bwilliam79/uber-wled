@@ -32,10 +32,19 @@ describe('DeviceCard', () => {
     const powerSwitch = screen.getByRole('switch', { name: 'Power for Cabinet Lights' });
     expect(powerSwitch.getAttribute('aria-checked')).toBe('true');
     const strip = screen.getByRole('img', { name: 'Live output' });
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
     expect(strip.className).toContain('ui-live-strip-diode');
     expect(strip.children).toHaveLength(2);
     const dot = strip.querySelector('.ui-live-diode') as HTMLElement;
     expect(dot.style.backgroundColor).toBe('rgb(42, 46, 52)');
+  });
+
+  it('uses round diodes on the tray in light glass too', () => {
+    stubFetchRoutes({ 'GET /api/controllers/c1/firmware': NO_UPDATE });
+    renderDevices(<DeviceCard controller={CONTROLLERS[0]} live={liveEntry()}
+      onControl={vi.fn()} onOpen={vi.fn()} />, undefined, 'light');
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    expect(screen.getByRole('img', { name: 'Live output' }).className).toContain('ui-live-strip-diode');
   });
 
   it('shows Firmware unknown in Details when the version has not arrived', () => {
