@@ -685,17 +685,18 @@
   max-height: 12px;
 }
 
-.device-card-open:active {
-  transform: scale(0.97);
-  filter: brightness(0.94);
-}
-
 .device-toggle:active:not(:disabled) {
   box-shadow: 0 0 0 3px var(--glass-active-fill);
 }
 
 [data-theme="light"] .device-card:hover .device-card-open {
   filter: brightness(1.06);
+}
+
+.device-card-open:active,
+[data-theme="light"] .device-card:hover .device-card-open:active {
+  transform: scale(0.97);
+  filter: brightness(0.94);
 }
 
 [data-theme="light"] .device-toggle.on,

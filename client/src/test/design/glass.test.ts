@@ -267,6 +267,22 @@ describe('unified compact cards', () => {
     expect(detailsTouch).toBeTruthy();
   });
 
+  it('darkens Control on press while a light card is hovered', () => {
+    const blocks = cssBlocks(glass);
+    const pressed = blocks.find((block) =>
+      block.includes('[data-theme="light"] .device-card:hover .device-card-open:active')
+      && block.includes('filter: brightness(0.94)')
+      && block.includes('transform: scale(0.97)')
+    );
+    expect(pressed).toBeTruthy();
+    const hover = blocks.find((block) =>
+      block.includes('[data-theme="light"] .device-card:hover .device-card-open')
+      && block.includes('filter: brightness(1.06)')
+      && !block.includes(':active')
+    );
+    expect(hover).toBeTruthy();
+  });
+
   it('uses a 34px diode tray and caps card diodes at 12px', () => {
     const tray = cssBlocks(devices).find((block) =>
       block.includes('.device-card-strip-well') && block.includes('height: 34px')
