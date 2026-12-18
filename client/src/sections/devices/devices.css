@@ -43,7 +43,7 @@
 
 /* ---------- Device card (list view) — matches the prototype device card ---------- */
 
-.device-card { display: flex; flex-direction: column; gap: 14px; }
+.device-card { display: flex; flex-direction: column; gap: 14px; justify-content: flex-start; }
 .device-card-offline { opacity: 0.7; }
 
 .device-card-top { display: flex; align-items: flex-start; gap: 10px; }
@@ -64,6 +64,7 @@
 
 .device-card-name {
   font-size: 15px;
+  line-height: 20px;
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -173,7 +174,7 @@
   display: flex;
   align-items: center;
   width: 100%;
-  height: 30px;
+  height: 34px;
   padding: 0 8px;
   border: none;
   border-radius: 9px;
@@ -461,3 +462,10 @@
 .scene-chip:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .scene-chip-off { color: var(--m2); }
 .scene-chip-off:hover { background: rgba(255, 107, 107, 0.12); border-color: var(--danger); color: var(--danger); }
+
+/* Phone density stays tighter than the shared 34px tray. This block follows
+   the base height so the 26px rule wins at the narrow breakpoint. */
+@media (max-width: 720px) {
+  .device-card { gap: 10px; }
+  .device-card-strip-well { height: 26px; }
+}

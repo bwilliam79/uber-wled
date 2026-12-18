@@ -11,7 +11,6 @@ import { swatchesForEntry } from '../../lib/liveOutputSwatches';
 import { cachedDeviceName } from '../../lib/deviceNames';
 import { throttle } from '../../lib/throttle';
 import { ChevronRightIcon } from '../../components/icons';
-import { useTheme } from '../../theme/ThemeProvider';
 import './devices.css';
 
 export interface DeviceCardProps {
@@ -24,7 +23,6 @@ export interface DeviceCardProps {
 const BRIGHTNESS_THROTTLE_MS = 120;
 
 export function DeviceCard({ controller, live, onControl, onOpen }: DeviceCardProps) {
-  const { theme } = useTheme();
   const firmware = useFirmwareStatus(controller.id);
   const info = live?.info;
   const state = live?.state;
@@ -115,7 +113,7 @@ export function DeviceCard({ controller, live, onControl, onOpen }: DeviceCardPr
           <LiveOutputStrip
             swatches={swatchesForEntry(live, livePixels)}
             size="sm"
-            shape={theme === 'dark' ? 'diode' : 'bar'}
+            shape="diode"
             className="device-card-live-strip"
           />
         </button>

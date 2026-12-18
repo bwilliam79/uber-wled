@@ -11,8 +11,12 @@ export function makeQueryClient(): QueryClient {
   });
 }
 
-export function renderDevices(ui: ReactElement, client: QueryClient = makeQueryClient()) {
-  localStorage.setItem('uwled.theme', 'dark');
+export function renderDevices(
+  ui: ReactElement,
+  client: QueryClient = makeQueryClient(),
+  theme: 'dark' | 'light' = 'dark'
+) {
+  localStorage.setItem('uwled.theme', theme);
   function Providers({ children }: { children: ReactNode }) {
     return (
       <QueryClientProvider client={client}>

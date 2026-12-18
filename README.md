@@ -569,6 +569,12 @@ included). Guardrails, because full parity includes footguns:
   at most two private `/24`s on the host after virtual interfaces are skipped.
   It does not contact the internet.
 
+## 2.24.0
+
+Light mode uses the same liquid glass material as dark mode. Panels, the nav rail, the top bar, device cards, schedule, themes, sync, firmware, settings, device detail, modals, menus, toasts, and empty states are frosted glass. Light glass sits on a white base with the existing LED-streak wallpaper inverted and softened, so the streaks read as pastel color behind the frost. Text and status colors meet WCAG 2.2 AA on that frost, including the opaque fallback used when transparency is reduced.
+
+Device cards are the same compact size in both themes. The dark theme no longer stretches cards to fill the desktop viewport, and long pages scroll with the window. Both themes use 18px card padding on desktop, a 15px corner radius, a 34px LED tray of round diodes, and the same Control and Details sizing. Below 900px, Details stays a 44px touch target. Narrow screens keep the shorter tray.
+
 ## 2.23.0
 
 Liquid glass look for the dark theme: a blurred LED-streak wallpaper sits behind the app, and the nav rail, top bar and the panels on every page are frosted glass. The Devices view follows the liquid glass design: glass pill tabs, device cards that grow to fill the screen, round LED diodes in a taller tray, the address and pixel count under each device name, FPS in the status row, a sun icon by the brightness slider and a solid green Control button. A new All off button in the top bar turns off every device. The light theme keeps its previous materials. Both themes get the All off button, the address line, FPS, the sun icon, a lock glyph on disabled controls, a warning triangle beside Offline, and an Off chip in place of Online when a device is off. The wallpaper is `client/src/assets/bg-wled-bokeh.jpg`, generated for this design as diagonal blurred LED streaks (green, warm white, amber, teal) on near-black. It is original art bundled with the app, not a third-party image, so it has no separate license. Text contrast meets WCAG 2.2 AA.
